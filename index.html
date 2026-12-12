@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大家的日本語 單字文法圖卡</title>
+<meta name="claude:search" content="大家的日本語第1課到第50課的圖卡首頁，每課一張卡片，點選後進入該課的單字與文法閃卡練習。分成初級I與初級II兩區，紅色青海波頁首、和風配色，支援深色模式。A lesson index or table of contents for Japanese flashcard decks.">
+<meta name="description" content="大家的日本語 第1課到第50課 單字與文法圖卡練習">
+<meta name="theme-color" content="#b7282e">
+<style>
+/* ===== 色彩 ===== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f5efe3,#14161d);
+  --paper:light-dark(#fffcf5,#1d2029);
+  --ink:light-dark(#22201b,#ece6da);
+  --mute:light-dark(#76705f,#9d978a);
+  --line:light-dark(#e4dccb,#2e3240);
+  --shu:light-dark(#b7282e,#ff6b5e);      /* 朱 */
+  --ai:light-dark(#1f3a6e,#8eabf2);       /* 藍 */
+  --matcha:light-dark(#5b7a3a,#a4c97a);   /* 抹茶 */
+  --kin:light-dark(#b08a3e,#d9b56a);      /* 金 */
+  --wave:light-dark(rgba(31,58,110,.07),rgba(142,171,242,.06));
+  --shadow:light-dark(0 1px 2px rgba(60,40,10,.06),0 1px 2px rgba(0,0,0,.4));
+  --shadow-h:light-dark(0 10px 28px rgba(60,40,10,.14),0 10px 28px rgba(0,0,0,.5));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Hiragino Sans",sans-serif;
+  min-height:100vh;overflow-x:clip}
+.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","MS Mincho",serif}
+.jps{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
+a{color:inherit}
+
+/* ===== 頁首：青海波 ===== */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(circle at 100% 150%,transparent 24%,rgba(255,255,255,.07) 24% 28%,transparent 28% 36%,rgba(255,255,255,.07) 36% 40%,transparent 40%) 0 0/64px 32px,
+    radial-gradient(circle at 0 150%,transparent 24%,rgba(255,255,255,.07) 24% 28%,transparent 28% 36%,rgba(255,255,255,.07) 36% 40%,transparent 40%) 0 0/64px 32px,
+    radial-gradient(circle at 50% 100%,transparent 24%,rgba(255,255,255,.07) 24% 28%,transparent 28% 36%,rgba(255,255,255,.07) 36% 40%,transparent 40%) 32px 16px/64px 32px,
+    linear-gradient(160deg,#c3333a,#8e1d24);
+  padding:calc(18px + env(safe-area-inset-top)) 20px 30px}
+.hero .in{max-width:1080px;margin:auto;position:relative}
+.top{display:flex;justify-content:flex-end}
+.theme{display:flex;background:rgba(0,0,0,.18);border-radius:99px;padding:3px;gap:2px}
+.theme button{all:unset;cursor:pointer;font-size:13px;padding:8px 12px;border-radius:99px;color:rgba(255,255,255,.85);min-height:24px;display:flex;align-items:center}
+.theme button[aria-pressed=true]{background:#fff;color:#8e1d24;font-weight:600}
+.theme button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.title{display:flex;align-items:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+.sun{width:64px;height:64px;border-radius:50%;background:#fff;color:#b7282e;display:grid;place-items:center;
+  font:700 30px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.2;letter-spacing:.04em;font-weight:700}
+.sub{margin:6px 0 0;opacity:.9;font-size:15px}
+.sub .jp{letter-spacing:.15em}
+.stats{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;font-size:13px;line-height:1.3}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:16px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;background:#fff;border-radius:3px;transition:width .6s}
+
+/* ===== 工具列 ===== */
+main{max-width:1080px;margin:auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;font-size:14px;color:var(--mute);min-height:24px;display:flex;align-items:center}
+.seg button[aria-pressed=true]{background:var(--ai);color:var(--paper);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.jump{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.jump a{text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.jump a:hover{border-color:var(--ai)}
+
+/* ===== 區段 ===== */
+section{margin-top:26px;scroll-margin-top:70px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
+.sh h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--shu)}
+.sh .jp{color:var(--mute);font-size:15px;letter-spacing:.1em}
+.sh .cnt{margin-left:auto;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+
+/* ===== 課程卡片 ===== */
+.card{position:relative;display:flex;gap:14px;align-items:center;height:100%;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.card::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,transparent 38%,var(--wave) 38% 46%,transparent 46% 58%,var(--wave) 58% 66%,transparent 66%);pointer-events:none}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:var(--shu)}
+a.card:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+a.card:active{transform:translateY(-1px)}
+.no{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+  border:2px solid var(--shu);color:var(--shu);font:700 22px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-variant-numeric:tabular-nums;background:light-dark(#fff5f2,transparent)}
+.ii .no{border-color:var(--ai);color:var(--ai);background:light-dark(#f1f4fb,transparent)}
+.txt{flex:1}
+.ka{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.ttl{font-size:17px;font-weight:600;line-height:1.45;margin:2px 0 1px;word-break:keep-all;overflow-wrap:anywhere}
+.zh{font-size:13px;color:var(--mute);line-height:1.4}
+.go{font-size:12px;font-weight:600;color:var(--matcha);border:1px solid currentColor;border-radius:99px;padding:0 8px;line-height:20px}
+.card.soon{opacity:.55;box-shadow:none;background:transparent;border-style:dashed;cursor:default}
+.card.soon .no{border-color:var(--mute);color:var(--mute);background:transparent}
+.card.soon .soon-tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 8px;line-height:20px}
+.arrow{flex:none;color:var(--shu);font-size:20px;transition:transform .18s}
+a.card:hover .arrow{transform:translateX(3px)}
+.empty{color:var(--mute);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+
+footer{max-width:1080px;margin:30px auto 0;padding:20px 16px calc(28px + env(safe-area-inset-bottom));color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+footer .jp{letter-spacing:.2em}
+
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr;gap:10px}
+  .jump{margin-left:0}
+  .sun{width:52px;height:52px;font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="top">
+      <div class="theme" role="group" aria-label="外觀">
+        <button data-t="auto">自動</button><button data-t="light">淺色</button><button data-t="dark">深色</button>
+      </div>
+    </div>
+    <div class="title">
+      <div class="sun jp" aria-hidden="true">日</div>
+      <div>
+        <h1>大家的日本語</h1>
+        <p class="sub">單字・文法圖卡　<span class="jp">みんなで 学ぼう</span></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sDone">0</b>已推出課數</div>
+      <div class="stat"><b>50</b>全部課數</div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="pBar" style="width:0"></i></div>
+  </div>
+</header>
+
+<main>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="篩選">
+      <button data-f="all" aria-pressed="true">全部課程</button>
+      <button data-f="ready" aria-pressed="false">只看已推出</button>
+    </div>
+    <nav class="jump" aria-label="跳到">
+      <a href="#s1">初級 I</a><a href="#s2">初級 II</a>
+    </nav>
+  </div>
+
+  <section id="s1">
+    <div class="sh"><h2>初級 I</h2><span class="jp">第1課〜第25課</span><span class="cnt" id="c1"></span></div>
+    <ul class="grid" id="g1"></ul>
+  </section>
+
+  <section id="s2" class="ii">
+    <div class="sh"><h2>初級 II</h2><span class="jp">第26課〜第50課</span><span class="cnt" id="c2"></span></div>
+    <ul class="grid" id="g2"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="jp">一歩一歩、こつこつと。</div>
+  <div>點選課程卡片開始練習・左滑「會了」、右滑「不會」</div>
+</footer>
+
+<script>
+/* ================================================
+   ★ 新增課程時只要改這裡：把課號加進陣列即可 ★
+   對應檔名：lesson05.html、lesson06.html …（兩位數）
+   ================================================ */
+const READY = [5, 6];
+
+/* 各課會話標題（日文）與中文意思 */
+const LESSONS = [
+  ["初めまして","初次見面"],
+  ["ほんの気持ちです","一點小心意"],
+  ["これを ください","請給我這個"],
+  ["そちらは 何時から 何時までですか","你們從幾點營業到幾點？"],
+  ["この 電車は 甲子園へ 行きますか","這班電車到甲子園嗎？"],
+  ["いっしょに 行きませんか","要不要一起去？"],
+  ["ごめんください","有人在家嗎？"],
+  ["そろそろ 失礼します","我差不多該告辭了"],
+  ["残念ですが","很遺憾…"],
+  ["ナンプラー、ありますか","有魚露嗎？"],
+  ["これ、お願いします","這個麻煩你"],
+  ["祇園祭は どうでしたか","祇園祭怎麼樣？"],
+  ["別々に お願いします","請分開結帳"],
+  ["みどり町まで お願いします","麻煩到綠町"],
+  ["ご家族は？","您的家人呢？"],
+  ["使い方を 教えて ください","請教我使用方法"],
+  ["どう しましたか","你怎麼了？"],
+  ["趣味は 何ですか","你的興趣是什麼？"],
+  ["ダイエットは あしたから します","減肥從明天開始"],
+  ["夏休みは どう するの？","暑假要做什麼？"],
+  ["わたしも そう 思います","我也這麼認為"],
+  ["どんな 部屋を お探しですか","您在找什麼樣的房子？"],
+  ["どうやって 行きますか","要怎麼去？"],
+  ["手伝いに 行きましょうか","我去幫忙吧？"],
+  ["いろいろ お世話に なりました","承蒙多方照顧"],
+  ["ごみは どこに 出したら いいですか","垃圾該丟在哪裡？"],
+  ["何でも 作れるんですね","你什麼都會做呢"],
+  ["出張も 多いし、試験も あるし…","出差又多、又要考試…"],
+  ["忘れ物を して しまったんです","我把東西忘在車上了"],
+  ["チケットを 予約して おきます","我會先訂好票"],
+  ["インターネットを 始めようと 思って います","我打算開始上網"],
+  ["病気かも しれません","可能是生病了"],
+  ["これは どういう 意味ですか","這是什麼意思？"],
+  ["する とおりに して ください","請照著我做"],
+  ["旅行社へ 行けば、わかります","去旅行社就知道了"],
+  ["頭と 体を 使うように して います","我盡量動腦又動身"],
+  ["海を 埋め立てて 造られました","填海建造而成"],
+  ["片づけるのが 好きなんです","我喜歡整理東西"],
+  ["遅れて、すみません","抱歉，我遲到了"],
+  ["友達が できたか どうか、心配です","擔心他有沒有交到朋友"],
+  ["荷物を 預かって いただけませんか","可以幫我保管行李嗎？"],
+  ["ボーナスは 何に 使いますか","獎金要用在哪裡？"],
+  ["毎日 楽しそうです","每天看起來都很開心"],
+  ["この 写真みたいに して ください","請剪成像這張照片一樣"],
+  ["一生懸命 練習したのに","明明拚命練習了"],
+  ["もうすぐ 着くはずです","應該快到了"],
+  ["婚約したそうです","聽說訂婚了"],
+  ["休ませて いただけませんか","可以讓我請假嗎？"],
+  ["よろしく お伝え ください","請代我問好"],
+  ["心から 感謝いたします","衷心感謝"]
+];
+
+const pad = n => String(n).padStart(2,"0");
+const ready = new Set(READY);
+let filter = "all";
+
+function card(n){
+  const [jp, zh] = LESSONS[n-1];
+  const ok = ready.has(n);
+  const inner =
+    `<span class="no">${n}</span>
+     <span class="txt">
+       <span class="ka"><span>第${n}課</span>${ok ? '<span class="go">可練習</span>' : '<span class="soon-tag">即將推出</span>'}</span>
+       <span class="ttl jps" lang="ja">${jp}</span>
+       <span class="zh">${zh}</span>
+     </span>
+     ${ok ? '<span class="arrow" aria-hidden="true">→</span>' : ''}`;
+  return ok
+    ? `<li><a class="card" href="lesson${pad(n)}.html" aria-label="第${n}課 ${zh}，開始練習">${inner}</a></li>`
+    : `<li><div class="card soon" aria-disabled="true">${inner}</div></li>`;
+}
+
+function render(){
+  [[1,25,"g1","c1"],[26,50,"g2","c2"]].forEach(([a,b,g,c])=>{
+    let html = "", r = 0;
+    for(let n=a;n<=b;n++){
+      if(ready.has(n)) r++;
+      if(filter==="all" || ready.has(n)) html += card(n);
+    }
+    document.getElementById(g).innerHTML = html || '<li class="empty">這一冊的圖卡即將推出，敬請期待</li>';
+    document.getElementById(c).textContent = `已推出 ${r} / ${b-a+1} 課`;
+  });
+  const done = READY.filter(n=>n>=1&&n<=50).length;
+  document.getElementById("sDone").textContent = done;
+  document.getElementById("pBar").style.width = (done/50*100)+"%";
+}
+
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  filter = b.dataset.f;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  render();
+});
+
+/* 外觀切換 */
+function setTheme(t){
+  if(t==="auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = t;
+  document.querySelectorAll(".theme button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.t===t));
+  try{ localStorage.setItem("mnn-theme", t); }catch(e){}
+}
+document.querySelectorAll(".theme button").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+let saved = null; try{ saved = localStorage.getItem("mnn-theme"); }catch(e){}
+if(saved) setTheme(saved);
+else { const cur = document.documentElement.dataset.theme || "auto";
+  document.querySelectorAll(".theme button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.t===cur)); }
+
+render();
+</script>
+</body>
+</html>
