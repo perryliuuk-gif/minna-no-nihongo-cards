@@ -16,6 +16,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 ruby rt{font-size:.5em;color:var(--mute);font-weight:500}
 header{background:var(--red);color:#fff;padding:14px 16px 12px}
 header .in{max-width:640px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ttl{display:flex;align-items:center;gap:10px}
+.home{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:#fff;color:var(--red);font:700 15px "Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.home:hover{opacity:.9}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1{font:700 22px/1.1 "Zen Maru Gothic",sans-serif;margin:0}
 h1 small{font-size:14px;opacity:.85;font-weight:500;margin-left:6px}
 .tabs{display:flex;gap:6px}
@@ -72,7 +75,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </head>
 <body>
 <header><div class="in">
-<h1 class="jp">第６課 <small>大家的日本語・圖卡</small></h1>
+<div class="ttl"><a class="home" href="index.html" aria-label="返回目錄">‹ 目錄</a><h1 class="jp">第６課 <small>大家的日本語・圖卡</small></h1></div>
 <div class="tabs" role="group" aria-label="卡組">
 <button data-m="v" aria-pressed="true">單字</button>
 <button data-m="g" aria-pressed="false">文法</button>
