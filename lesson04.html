@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家的日本語 第四課圖卡</title>
+<meta name="claude:search" content="大家的日本語第四課的單字與文法閃卡練習網頁。卡片正面是標有假名讀音的日文單字或文法與例句，點一下翻到背面看中文翻譯；左滑代表會了，右滑代表不會，不會的卡片在下一輪再複習。Japanese flashcards with furigana, swipe to review, like a spaced repetition card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#15171f);--card:light-dark(#fffdf8,#1f2230);--ink:light-dark(#1b1a17,#efeae0);--mute:light-dark(#6b665c,#a7a296);--red:light-dark(#c8372d,#ff6b5c);--blue:light-dark(#24418f,#8fa8ff);--line:light-dark(#e3dccd,#323648);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Zen Maru Gothic",sans-serif;overflow-x:clip;min-height:100vh}
+.jp{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+ruby rt{font-size:.5em;color:var(--mute);font-weight:500}
+header{background:var(--red);color:#fff;padding:14px 16px 12px}
+header .in{max-width:640px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{font:700 22px/1.1 "Zen Maru Gothic",sans-serif;margin:0}
+h1 small{font-size:14px;opacity:.85;font-weight:500;margin-left:6px}
+.tabs{display:flex;gap:6px}
+.tabs button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;font:600 15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+main{max-width:640px;margin:auto;padding:14px 16px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
+.bar b{color:var(--ink)}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.stage{position:relative;height:min(62vh,500px);min-height:380px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0;perspective:1400px;cursor:grab}
+.card.drag{cursor:grabbing}
+.flip{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.back .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(40,30,10,.12);padding:22px 22px 18px;display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag span{background:var(--bg);border-radius:99px;padding:2px 10px}
+.word{font-size:clamp(34px,9vw,50px);line-height:1.5;text-align:center;margin:auto 0 6px;font-weight:700}
+.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:auto}
+.ex{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:20px;line-height:2.1}
+.ex p{margin:0 0 4px}
+.lbl{font-size:13px;color:var(--red);font-weight:600;margin-bottom:2px;font-family:"Noto Sans TC",sans-serif}
+.pat{font-size:clamp(22px,6vw,30px);line-height:2;font-weight:700;text-align:center;margin:18px 0 6px}
+.mean{font-size:clamp(28px,7vw,38px);font-weight:600;text-align:center;margin:auto 0 8px;line-height:1.3}
+.sub{text-align:center;color:var(--mute);margin-bottom:auto}
+.bx{font-size:17px;line-height:1.7}
+.bx p{margin:0 0 6px}
+.note{font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;cursor:pointer;font-size:15px}
+.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font:700 24px "Noto Sans TC",sans-serif;opacity:0;pointer-events:none;z-index:3;transform:rotate(-10deg)}
+.stamp.k{left:20px;color:var(--ok)}
+.stamp.n{right:20px;color:var(--red);transform:rotate(10deg)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:16px}
+.ctl button{min-height:52px;border-radius:14px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer;border:2px solid}
+#bk{background:var(--ok);border-color:var(--ok);color:#fff}
+#bn{background:transparent;border-color:var(--red);color:var(--red)}
+#bf{background:transparent;border-color:var(--line);color:var(--ink);padding:0 14px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tools button,.tools label{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;font:14px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 20px}
+.done h2{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:12px 4px}
+.stats b{display:block;font-size:30px;line-height:1.2}
+.stats .g b{color:var(--ok)}.stats .r b{color:var(--red)}
+.miss{text-align:left;font-size:15px;line-height:1.9;max-height:180px;overflow:auto;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:16px}
+.big{background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;padding:0 28px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.flip,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 class="jp">第４課 <small>大家的日本語・圖卡</small></h1>
+<div class="tabs" role="group" aria-label="卡組">
+<button data-m="v" aria-pressed="true">單字</button>
+<button data-m="g" aria-pressed="false">文法</button>
+<button data-m="a" aria-pressed="false">全部</button>
+</div>
+</div></header>
+<main>
+<div class="bar"><span id="rd">第 1 輪</span><span id="ct"></span></div>
+<div class="prog"><i id="pg"></i></div>
+<div id="view"></div>
+</main>
+<script>
+{
+const V=[
+["{起|お}きます","起床，起來","{毎朝|まいあさ} {6時|ろくじ}に {起|お}きます。","每天早上六點起床。"],
+["{寝|ね}ます","睡覺，就寢","{毎晩|まいばん} {11時|じゅういちじ}に {寝|ね}ます。","每天晚上十一點睡覺。"],
+["{働|はたら}きます","工作","{9時|くじ}から {5時|ごじ}まで {働|はたら}きます。","從九點工作到五點。"],
+["{休|やす}みます","休息","{土曜日|どようび}は {休|やす}みます。","星期六休息。"],
+["{勉強|べんきょう}します","念書，用功","きのう {勉強|べんきょう}しました。","昨天念書了。"],
+["{終|お}わります","結束","{仕事|しごと}は {5時|ごじ}に {終|お}わります。","工作五點結束。"],
+["デパート","百貨公司","デパートは {10時|じゅうじ}から {8時|はちじ}までです。","百貨公司從十點開到八點。"],
+["{銀行|ぎんこう}","銀行","{銀行|ぎんこう}は {何時|なんじ}から {何時|なんじ}までですか。","銀行從幾點開到幾點？"],
+["{郵便局|ゆうびんきょく}","郵局","{郵便局|ゆうびんきょく}は {9時|くじ}からです。","郵局九點開門。"],
+["{図書館|としょかん}","圖書館","{図書館|としょかん}の {休|やす}みは {月曜日|げつようび}です。","圖書館星期一休館。"],
+["{美術館|びじゅつかん}","美術館","{美術館|びじゅつかん}は {何時|なんじ}までですか。","美術館開到幾點？"],
+["{今|いま}","現在","{今|いま} {何時|なんじ}ですか。","現在幾點？"],
+["…{時|じ}","…點（鐘）","{今|いま} {4時|よじ}です。","現在四點。"],
+["…{分|ふん}（…{分|ぷん}）","…分（鐘）","{2時|にじ}{10分|じゅっぷん}です。","兩點十分。"],
+["{半|はん}","半","{6時半|ろくじはん}に {起|お}きます。","六點半起床。"],
+["{何時|なんじ}","幾點","{毎晩|まいばん} {何時|なんじ}に {寝|ね}ますか。","每天晚上幾點睡？"],
+["{何分|なんぷん}","幾分","{今|いま} {何時|なんじ} {何分|なんぷん}ですか。","現在幾點幾分？"],
+["{午前|ごぜん}","上午","ニューヨークは {今|いま} {午前|ごぜん} {4時|よじ}です。","紐約現在上午四點。"],
+["{午後|ごご}","下午","{午後|ごご} {2時|にじ}です。","下午兩點。"],
+["{朝|あさ}","早上","わたしは {朝|あさ} {6時|ろくじ}に {起|お}きます。","我早上六點起床。"],
+["{昼|ひる}","白天，中午","{昼|ひる} {12時|じゅうにじ}です。","中午十二點。"],
+["{晩|ばん}（{夜|よる}）","晚上，夜晚","{晩|ばん} {10時|じゅうじ}に {寝|ね}ます。","晚上十點睡覺。"],
+["おととい","前天","おととい {働|はたら}きました。","前天工作了。"],
+["きのう","昨天","きのう {勉強|べんきょう}しましたか。","昨天念書了嗎？"],
+["きょう","今天","きょうは {何曜日|なんようび}ですか。","今天星期幾？"],
+["あした","明天","あした {6時|ろくじ}に {起|お}きます。","明天六點起床。"],
+["あさって","後天","あさって {休|やす}みます。","後天休息。"],
+["けさ","今天早上","けさ {6時|ろくじ}に {起|お}きました。","今天早上六點起床的。"],
+["{今晩|こんばん}","今天晚上","{今晩|こんばん} {勉強|べんきょう}します。","今天晚上要念書。"],
+["{休|やす}み","休息，休假","{休|やす}みは {何曜日|なんようび}ですか。","休息日是星期幾？"],
+["{昼休|ひるやす}み","午休","{昼休|ひるやす}みは {12時|じゅうにじ}からです。","午休從十二點開始。"],
+["{毎朝|まいあさ}","每天早上","{毎朝|まいあさ} {何時|なんじ}に {起|お}きますか。","每天早上幾點起床？"],
+["{毎晩|まいばん}","每天晚上","{毎晩|まいばん} {勉強|べんきょう}します。","每天晚上念書。"],
+["{毎日|まいにち}","每天","わたしは {毎日|まいにち} {勉強|べんきょう}します。","我每天念書。"],
+["{月曜日|げつようび}","星期一","{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。","從星期一工作到星期五。"],
+["{火曜日|かようび}","星期二","{火曜日|かようび}は {休|やす}みです。","星期二休息。"],
+["{水曜日|すいようび}","星期三","{水曜日|すいようび} {勉強|べんきょう}します。","星期三念書。"],
+["{木曜日|もくようび}","星期四","{木曜日|もくようび}は {休|やす}みません。","星期四不休息。"],
+["{金曜日|きんようび}","星期五","{金曜日|きんようび}まで {働|はたら}きます。","工作到星期五。"],
+["{土曜日|どようび}","星期六","{土曜日|どようび} {働|はたら}きますか。…いいえ、{働|はたら}きません。","星期六工作嗎？…不，不工作。"],
+["{日曜日|にちようび}","星期天","{休|やす}みは {土曜日|どようび}と {日曜日|にちようび}です。","休息日是星期六和星期天。"],
+["{何曜日|なんようび}","星期幾","{休|やす}みは {何曜日|なんようび}ですか。","休息日是星期幾？"],
+["{番号|ばんごう}","號碼","IMCの {電話番号|でんわばんごう}は {何番|なんばん}ですか。","IMC的電話號碼是幾號？"],
+["{何番|なんばん}","幾號","{電話番号|でんわばんごう}は {何番|なんばん}ですか。…341の 2597です。","電話號碼是幾號？…341-2597。"],
+["～から","從～","{9時|くじ}から {働|はたら}きます。","九點開始工作。"],
+["～まで","到～","{昼休|ひるやす}みは {1時|いちじ}までです。","午休到一點。"],
+["～と～","和（用於連接名詞）","{土曜日|どようび}と {日曜日|にちようび}です。","星期六和星期天。"],
+["そちら","貴，你們","そちらは {何時|なんじ}から {何時|なんじ}までですか。","你們從幾點開到幾點？"],
+["{大変|たいへん}ですね。","真辛苦啊。（表示同情和慰問）","{毎日|まいにち} {10時|じゅうじ}まで {勉強|べんきょう}します。…{大変|たいへん}ですね。","每天念書到十點。…真辛苦啊。"],
+["えーと","嗯，我看看","えーと、{2時|にじ}{10分|じゅっぷん}です。","嗯……兩點十分。"],
+["お{願|ねが}いします。","麻煩你（請對方幫忙時）","やまと{美術館|びじゅつかん}の {電話番号|でんわばんごう}を お{願|ねが}いします。","麻煩你，我要查大和美術館的電話號碼。"],
+["かしこまりました。","我明白了，遵命。","はい、かしこまりました。","好的，我明白了。"],
+["お{問|と}い{合|あ}わせの {番号|ばんごう}","您查詢的號碼","お{問|と}い{合|あ}わせの {番号|ばんごう}は 5275の 2725です。","您查詢的號碼是5275-2725。"],
+["［どうも］ ありがとう ございました。","非常謝謝您。","どうも ありがとう ございました。","非常謝謝您。"],
+["ニューヨーク","紐約","ニューヨークは {今|いま} {何時|なんじ}ですか。","紐約現在幾點？"],
+["ペキン","北京","ペキンは {今|いま} {午後|ごご} {3時|さんじ}です。","北京現在下午三點。"],
+["ロンドン","倫敦","ロンドンは {今|いま} {朝|あさ} {8時|はちじ}です。","倫敦現在早上八點。"],
+["バンコク","曼谷","バンコクは {今|いま} {何時|なんじ}ですか。","曼谷現在幾點？"],
+["ロサンゼルス","洛杉磯","ロサンゼルスは {今|いま} {午前|ごぜん} {0時|れいじ}です。","洛杉磯現在凌晨零點。"]
+];
+const G=[
+{p:"{今|いま} …{時|じ}…{分|ふん}です",t:"表示時刻",
+ d:"在數字後面加上量詞「時」「分」表示時刻。詢問時間時用「なんじ」「なんぷん」。「分」前面是2、5、7、9時讀「ふん」；1、3、4、6、8、10時讀「ぷん」，且1、6、8、10分別讀成「いっ」「ろっ」「はっ」「じゅっ（じっ）」。",n:"在場所後加「は」可提示主題，例如「ニューヨークは今何時ですか」。",
+ e:[["{今|いま} {何時|なんじ}ですか。…{7時|しちじ}{10分|じゅっぷん}です。","現在幾點？…七點十分。"],["ニューヨークは {今|いま} {何時|なんじ}ですか。…{午前|ごぜん} {4時|よじ}です。","紐約現在幾點？…上午四點。"]]},
+{p:"{動詞|どうし}ます",t:"動詞述語（禮貌形）",
+ d:"「動詞ます」起動詞述語的作用，「ます」表示說話人對聽話人的禮貌態度。",n:"",
+ e:[["わたしは {毎日|まいにち} {勉強|べんきょう}します。","我每天念書。"]]},
+{p:"{動詞|どうし}ます／ません／ました／ませんでした",t:"動詞的時態與肯定否定",
+ d:"「ます」用於敘述現在的習慣、真理，或未來將要做、將要發生的事。否定形為「ません」，過去肯定為「ました」，過去否定為「ませんでした」。疑問句在句尾加「か」，回答時重複疑問句中的動詞，不能用「そうです」「そうじゃ ありません」回答。",n:"",
+ e:[["{毎朝|まいあさ} {6時|ろくじ}に {起|お}きます。","每天早上六點起床。"],["けさ {6時|ろくじ}に {起|お}きました。","今天早上六點起的床。"],["きのう {勉強|べんきょう}しましたか。…いいえ、{勉強|べんきょう}しませんでした。","昨天念書了嗎？…不，沒念書。"]]},
+{p:"{名詞|めいし}（{時間|じかん}）に {動詞|どうし}",t:"動作發生的時間",
+ d:"在表示時間的名詞後加助詞「に」，表示動作發生的時間。時間名詞含有數字時要用「に」，否則不用；表示星期時可用可不用。",n:"「きのう」「毎朝」「あした」等後面不加「に」。",
+ e:[["{6時半|ろくじはん}に {起|お}きます。","六點半起床。"],["{日曜日|にちようび}［に］ {奈良|なら}へ {行|い}きました。","星期天去了奈良。（第5課）"],["きのう {勉強|べんきょう}しました。","昨天念了書。"]]},
+{p:"{名詞|めいし}₁から {名詞|めいし}₂まで",t:"從～到～",
+ d:"「から」表示時間、場所的起點，「まで」表示時間、場所的終點。兩者不一定要一起用，也可單獨使用。「～から」「～まで」「～から～まで」後面可以加「です」。",n:"",
+ e:[["{9時|くじ}から {5時|ごじ}まで {働|はたら}きます。","從九點工作到五點。"],["{9時|くじ}から {働|はたら}きます。","九點開始工作。"],["{銀行|ぎんこう}は {9時|くじ}から {3時|さんじ}までです。","銀行從九點開到三點。"],["{昼休|ひるやす}みは {12時|じゅうにじ}からです。","午休從十二點開始。"]]},
+{p:"{名詞|めいし}₁と {名詞|めいし}₂",t:"名詞並列",
+ d:"並列名詞時，用「と」連接。",n:"",
+ e:[["{銀行|ぎんこう}の {休|やす}みは {土曜日|どようび}と {日曜日|にちようび}です。","銀行的休息日是星期六和星期天。"]]},
+{p:"{文|ぶん}＋ね",t:"同情、確認、期待同意",
+ d:"句尾的「ね」添加說話人的情緒，包含對對方同情的心情，以及期待對方同意、確認的心情。",n:"",
+ e:[["{毎日|まいにち} {10時|じゅうじ}ごろまで {勉強|べんきょう}します。…{大変|たいへん}ですね。","每天念書到十點左右。…真辛苦啊。"],["{山田|やまだ}さんの {電話番号|でんわばんごう}は 871の 6813です。…871の 6813ですね。","山田先生的電話號碼是871-6813。…871-6813對吧。"]]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b?`<ruby>${a}<rt>${b}</rt></ruby>`:a);
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b||a);
+const hasK=s=>/\{/.test(s);
+const cards={v:V.map((x,i)=>({id:'v'+i,k:'v',w:x[0],m:x[1],e:x[2],c:x[3]})),g:G.map((x,i)=>({id:'g'+i,k:'g',...x}))};
+const S={mode:'v',pool:[],queue:[],i:0,round:1,known:0,miss:[],hist:[],flipped:false,total:0};
+const $=id=>document.getElementById(id), view=$('view');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=true;
+function start(mode){
+ S.mode=mode;const list=mode==='a'?[...cards.v,...cards.g]:cards[mode];
+ S.total=list.length;S.round=1;S.done=0;newRound(order?list.slice():shuf(list));
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+}
+function newRound(list){S.queue=list;S.i=0;S.known=0;S.miss=[];S.hist=[];render()}
+function say(t,ev){ev&&ev.stopPropagation();try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function front(c){
+ if(c.k==='v')return `<div class="tag"><span>單字</span><button class="say" data-t="${esc(kana(c.w))}" aria-label="朗讀">🔊</button></div>
+ <div class="word jp">${rb(c.w)}</div><div class="kana jp">${hasK(c.w)?esc(kana(c.w)):'&nbsp;'}</div>
+ <div class="ex jp"><div class="lbl">例句</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
+ return `<div class="tag"><span>文法</span><button class="say" data-t="${esc(c.e.map(x=>kana(x[0])).join('。'))}" aria-label="朗讀">🔊</button></div>
+ <div class="pat jp">${rb(c.p)}</div>
+ <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
+}
+function back(c){
+ if(c.k==='v')return `<div class="tag"><span>中文</span></div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
+ <div class="ex"><div class="lbl">例句翻譯</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
+ return `<div class="tag"><span>文法說明・${esc(c.t)}</span></div><div class="bx"><p style="margin-top:10px">${esc(c.d)}</p>${c.n?`<div class="note">註：${esc(c.n)}</div>`:''}</div>
+ <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
+}
+function top(){const r=S.total-S.done;$('rd').textContent=`第 ${S.round} 輪`;
+ $('ct').innerHTML=`本輪 <b>${Math.min(S.i+1,S.queue.length)}</b> / ${S.queue.length}　・　已會 <b>${S.done}</b> / ${S.total}`;
+ $('pg').style.width=(S.done/S.total*100)+'%'}
+function render(){
+ top();
+ if(S.i>=S.queue.length)return summary();
+ const c=S.queue[S.i];S.flipped=false;
+ view.innerHTML=`<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
+ <div class="ctl"><button id="bk">← 會了</button><button id="bf">翻面</button><button id="bn">不會 →</button></div>
+ <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌重來</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button></div>
+ <div class="hint">左滑＝會了（移出）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以</div>`;
+ bind();
+}
+function flip(){S.flipped=!S.flipped;$('cd').classList.toggle('back',S.flipped)}
+function act(knew){
+ const c=S.queue[S.i],cd=$('cd');if(!cd||cd.dataset.go)return;cd.dataset.go=1;
+ S.hist.push({i:S.i,knew});knew?(S.known++,S.done++):S.miss.push(c);
+ const dx=knew?-1:1;
+ cd.style.transition='transform .3s ease-in,opacity .3s';cd.style.transform=`translateX(${dx*130}%) rotate(${dx*18}deg)`;cd.style.opacity=0;
+ cd.querySelector(knew?'.stamp.k':'.stamp.n').style.opacity=1;
+ setTimeout(()=>{S.i++;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
+}
+function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--}else S.miss.pop();render()}
+function summary(){
+ const n=S.queue.length,left=S.miss.length;
+ if(!left){view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>全部 ${S.total} 張都會了，共花了 ${S.round} 輪。</p>
+ <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div><div><b>${S.round}</b>輪數</div></div>
+ <button class="big" id="again">從頭再練一次</button></div>`;$('again').onclick=()=>start(S.mode);return}
+ view.innerHTML=`<div class="done"><h2>第 ${S.round} 輪結束</h2><p>本輪會了 ${S.known} 張，還有 ${left} 張要再複習。</p>
+ <div class="stats"><div><b>${n}</b>本輪張數</div><div class="g"><b>${S.known}</b>會了</div><div class="r"><b>${left}</b>不會</div></div>
+ <div class="miss jp">${S.miss.map(c=>c.k==='v'?`${rb(c.w)}　<span style="color:var(--mute)">${esc(c.m)}</span>`:rb(c.p)).join('<br>')}</div>
+ <button class="big" id="nx">開始第 ${S.round+1} 輪（${left} 張）</button></div>`;
+ $('nx').onclick=()=>{S.round++;newRound(shuf(S.miss))};$('nx').focus();
+}
+function bind(){
+ const cd=$('cd');let x0=0,y0=0,dx=0,down=false,moved=false,id=null;
+ cd.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;down=true;moved=false;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;cd.classList.add('drag');cd.style.transition='none'});
+ cd.addEventListener('pointermove',e=>{if(!down||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;try{cd.setPointerCapture(id)}catch(_){}}
+  if(!moved)return;cd.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;
+  const w=cd.offsetWidth*.3;cd.querySelector('.stamp.k').style.opacity=Math.max(0,-dx/w);cd.querySelector('.stamp.n').style.opacity=Math.max(0,dx/w)});
+ const up=e=>{if(!down)return;down=false;cd.classList.remove('drag');
+  if(moved&&Math.abs(dx)>cd.offsetWidth*.25)return act(dx<0);
+  cd.style.transition='transform .2s';cd.style.transform='';cd.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+  if(!moved&&e.type==='pointerup')flip()};
+ cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
+ cd.querySelectorAll('.say').forEach(b=>b.addEventListener('click',e=>say(b.dataset.t,e)));
+ $('bk').onclick=()=>act(true);$('bn').onclick=()=>act(false);$('bf').onclick=flip;$('bu').onclick=undo;
+ $('bs').onclick=()=>{order=false;start(S.mode)};
+ $('bo').onclick=()=>{order=!order;start(S.mode)};
+}
+document.addEventListener('keydown',e=>{if(!$('cd'))return;if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+start('v');
+}
+</script>
+</body>
+</html>

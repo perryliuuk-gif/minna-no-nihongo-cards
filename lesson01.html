@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家的日本語 第一課圖卡</title>
+<meta name="claude:search" content="大家的日本語第一課的單字與文法閃卡練習網頁。卡片正面是標有假名讀音的日文單字或文法與例句，點一下翻到背面看中文翻譯；左滑代表會了，右滑代表不會，不會的卡片在下一輪再複習。Japanese flashcards with furigana, swipe to review, like a spaced repetition card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#15171f);--card:light-dark(#fffdf8,#1f2230);--ink:light-dark(#1b1a17,#efeae0);--mute:light-dark(#6b665c,#a7a296);--red:light-dark(#c8372d,#ff6b5c);--blue:light-dark(#24418f,#8fa8ff);--line:light-dark(#e3dccd,#323648);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Zen Maru Gothic",sans-serif;overflow-x:clip;min-height:100vh}
+.jp{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+ruby rt{font-size:.5em;color:var(--mute);font-weight:500}
+header{background:var(--red);color:#fff;padding:14px 16px 12px}
+header .in{max-width:640px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h1{font:700 22px/1.1 "Zen Maru Gothic",sans-serif;margin:0}
+h1 small{font-size:14px;opacity:.85;font-weight:500;margin-left:6px}
+.tabs{display:flex;gap:6px}
+.tabs button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;font:600 15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+main{max-width:640px;margin:auto;padding:14px 16px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
+.bar b{color:var(--ink)}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.stage{position:relative;height:min(62vh,500px);min-height:380px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0;perspective:1400px;cursor:grab}
+.card.drag{cursor:grabbing}
+.flip{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.back .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(40,30,10,.12);padding:22px 22px 18px;display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag span{background:var(--bg);border-radius:99px;padding:2px 10px}
+.word{font-size:clamp(34px,9vw,50px);line-height:1.5;text-align:center;margin:auto 0 6px;font-weight:700}
+.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:auto}
+.ex{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:20px;line-height:2.1}
+.ex p{margin:0 0 4px}
+.lbl{font-size:13px;color:var(--red);font-weight:600;margin-bottom:2px;font-family:"Noto Sans TC",sans-serif}
+.pat{font-size:clamp(22px,6vw,30px);line-height:2;font-weight:700;text-align:center;margin:18px 0 6px}
+.mean{font-size:clamp(28px,7vw,38px);font-weight:600;text-align:center;margin:auto 0 8px;line-height:1.3}
+.sub{text-align:center;color:var(--mute);margin-bottom:auto}
+.bx{font-size:17px;line-height:1.7}
+.bx p{margin:0 0 6px}
+.note{font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;cursor:pointer;font-size:15px}
+.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font:700 24px "Noto Sans TC",sans-serif;opacity:0;pointer-events:none;z-index:3;transform:rotate(-10deg)}
+.stamp.k{left:20px;color:var(--ok)}
+.stamp.n{right:20px;color:var(--red);transform:rotate(10deg)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:16px}
+.ctl button{min-height:52px;border-radius:14px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer;border:2px solid}
+#bk{background:var(--ok);border-color:var(--ok);color:#fff}
+#bn{background:transparent;border-color:var(--red);color:var(--red)}
+#bf{background:transparent;border-color:var(--line);color:var(--ink);padding:0 14px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tools button,.tools label{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;font:14px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 20px}
+.done h2{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:12px 4px}
+.stats b{display:block;font-size:30px;line-height:1.2}
+.stats .g b{color:var(--ok)}.stats .r b{color:var(--red)}
+.miss{text-align:left;font-size:15px;line-height:1.9;max-height:180px;overflow:auto;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:16px}
+.big{background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;padding:0 28px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.flip,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 class="jp">第１課 <small>大家的日本語・圖卡</small></h1>
+<div class="tabs" role="group" aria-label="卡組">
+<button data-m="v" aria-pressed="true">單字</button>
+<button data-m="g" aria-pressed="false">文法</button>
+<button data-m="a" aria-pressed="false">全部</button>
+</div>
+</div></header>
+<main>
+<div class="bar"><span id="rd">第 1 輪</span><span id="ct"></span></div>
+<div class="prog"><i id="pg"></i></div>
+<div id="view"></div>
+</main>
+<script>
+{
+const V=[
+["わたし","我","わたしは マイク・ミラーです。","我是麥克・米勒。"],
+["わたしたち","我們","わたしたちは {学生|がくせい}です。","我們是學生。"],
+["あなた","你，妳","あなたは {学生|がくせい}ですか。","你是學生嗎？"],
+["あの {人|ひと}","他，她，那個人","あの {人|ひと}は だれですか。","那個人是誰？"],
+["あの {方|かた}","那位（「あの人」的禮貌形）","あの {方|かた}は どなたですか。","那位是哪位？"],
+["{皆|みな}さん","各位，大家","{皆|みな}さん、こちらは ミラーさんです。","各位，這位是米勒先生。"],
+["～さん","～先生，～小姐，～女士","あの {方|かた}は ミラーさんです。","那位是米勒先生。"],
+["～ちゃん","（用於小孩的名字後）","テレサちゃんは {9歳|きゅうさい}です。","德勒莎九歲。"],
+["～{君|くん}","～君（用於男孩的名字後）","{太郎君|たろうくん}は {8歳|はっさい}です。","太郎八歲。"],
+["～{人|じん}","～人（表國籍）","サントスさんは ブラジル{人|じん}です。","山多斯先生是巴西人。"],
+["{先生|せんせい}","老師，教導者","ワットさんは さくら{大学|だいがく}の {先生|せんせい}です。","華特先生是櫻花大學的老師。"],
+["{教師|きょうし}","教師","わたしは {教師|きょうし}です。","我是教師。"],
+["{学生|がくせい}","學生","サントスさんは {学生|がくせい}じゃ ありません。","山多斯先生不是學生。"],
+["{会社員|かいしゃいん}","公司職員","ミラーさんは {会社員|かいしゃいん}です。","米勒先生是公司職員。"],
+["{社員|しゃいん}","～公司的職員","ミラーさんは IMCの {社員|しゃいん}です。","米勒先生是IMC公司的職員。"],
+["{銀行員|ぎんこういん}","銀行員","{山田|やまだ}さんは {銀行員|ぎんこういん}です。","山田先生是銀行員。"],
+["{医者|いしゃ}","醫生","ワンさんは {医者|いしゃ}です。","王先生是醫生。"],
+["{研究者|けんきゅうしゃ}","研究人員","わたしは AKCの {研究者|けんきゅうしゃ}です。","我是AKC的研究人員。"],
+["エンジニア","工程師","ワンさんは エンジニアじゃ ありません。","王先生不是工程師。"],
+["{大学|だいがく}","大學","カリナさんは {富士大学|ふじだいがく}の {学生|がくせい}です。","卡莉娜小姐是富士大學的學生。"],
+["{病院|びょういん}","醫院","ワンさんは {神戸病院|こうべびょういん}の {医者|いしゃ}です。","王先生是神戶醫院的醫生。"],
+["{電気|でんき}","電，電燈","シュミットさんは パワー{電気|でんき}の エンジニアです。","舒密特先生是動力電器的工程師。"],
+["だれ","誰","あの {人|ひと}は だれですか。","那個人是誰？"],
+["どなた","哪位（「だれ」的禮貌形）","あの {方|かた}は どなたですか。","那位是哪位？"],
+["…{歳|さい}","…歲","{9歳|きゅうさい}です。","九歲。"],
+["{何歳|なんさい}","幾歲","テレサちゃんは {何歳|なんさい}ですか。","德勒莎幾歲？"],
+["おいくつ","幾歲（「何歳」的禮貌形）","{失礼|しつれい}ですが、おいくつですか。","冒昧請問您幾歲？"],
+["はい","是，對","はい、アメリカ{人|じん}です。","是的，是美國人。"],
+["いいえ","不，不是","いいえ、{医者|いしゃ}じゃ ありません。","不，不是醫生。"],
+["{失礼|しつれい}ですが","冒昧請教一下","{失礼|しつれい}ですが、お{名前|なまえ}は？","冒昧請教一下，您貴姓？"],
+["お{名前|なまえ}は？","您貴姓？","{失礼|しつれい}ですが、お{名前|なまえ}は？…イーです。","冒昧請教一下，您貴姓？…我姓李。"],
+["{初|はじ}めまして。","初次見面。","{初|はじ}めまして。マイク・ミラーです。","初次見面，我是麥克・米勒。"],
+["どうぞ よろしく［お{願|ねが}いします］。","請多關照。","{佐藤|さとう}です。どうぞ よろしく。","我是佐藤，請多關照。"],
+["こちらは ～さんです。","這位是～先生／小姐。","{佐藤|さとう}さん、こちらは マイク・ミラーさんです。","佐藤小姐，這位是麥克・米勒先生。"],
+["～から {来|き}ました。","我從～來。","アメリカから {来|き}ました。","我從美國來。"],
+["アメリカ","美國","ミラーさんは アメリカ{人|じん}です。","米勒先生是美國人。"],
+["イギリス","英國","ワットさんは イギリス{人|じん}です。","華特先生是英國人。"],
+["インド","印度","グプタさんは インド{人|じん}です。","古普達先生是印度人。"],
+["インドネシア","印尼","インドネシアから {来|き}ました。","我從印尼來。"],
+["{韓国|かんこく}","韓國","イーさんは {韓国人|かんこくじん}です。","李小姐是韓國人。"],
+["タイ","泰國","タワポンさんは タイ{人|じん}です。","塔瓦朋先生是泰國人。"],
+["{中国|ちゅうごく}","中國","ワンさんは {中国人|ちゅうごくじん}です。","王先生是中國人。"],
+["ドイツ","德國","シュミットさんは ドイツ{人|じん}です。","舒密特先生是德國人。"],
+["{日本|にほん}","日本","{山田|やまだ}さんは {日本人|にほんじん}です。","山田先生是日本人。"],
+["フランス","法國","フランスから {来|き}ました。","我從法國來。"],
+["ブラジル","巴西","サントスさんは ブラジル{人|じん}です。","山多斯先生是巴西人。"]
+];
+const G=[
+{p:"{名詞|めいし}₁は {名詞|めいし}₂です",t:"～是～（肯定句）",
+ d:"助詞「は」表示前面的名詞是句子的主題，再加上敘述構成句子。名詞加上「です」構成述語，表示判斷、斷定，同時表示說話人對聽話人的禮貌態度。",n:"助詞的「は」要唸成「わ」。",
+ e:[["わたしは マイク・ミラーです。","我是麥克・米勒。"],["わたしは エンジニアです。","我是工程師。"]]},
+{p:"{名詞|めいし}₁は {名詞|めいし}₂じゃ（では） ありません",t:"～不是～（否定句）",
+ d:"「じゃ ありません」是「です」的否定形，用在日常會話中；正式的演講和書面語中用「では ありません」。",n:"「では」的「は」要唸成「わ」。",
+ e:[["サントスさんは {学生|がくせい}じゃ ありません。","山多斯先生不是學生。"],["ワンさんは エンジニアでは ありません。","王先生不是工程師。"]]},
+{p:"{文|ぶん}＋か",t:"疑問句（はい／いいえ）",
+ d:"在句尾加上助詞「か」構成疑問句，語序不變，句尾音調一般上揚。詢問內容是否正確，正確時回答「はい」，錯誤時回答「いいえ」。",n:"",
+ e:[["ミラーさんは アメリカ{人|じん}ですか。…はい、アメリカ{人|じん}です。","米勒先生是美國人嗎？…是的，是美國人。"],["ミラーさんは {先生|せんせい}ですか。…いいえ、{先生|せんせい}じゃ ありません。","米勒先生是老師嗎？…不，不是老師。"]]},
+{p:"{疑問詞|ぎもんし}＋ですか",t:"帶疑問詞的疑問句",
+ d:"用疑問詞取代想要詢問的部分，句子語序不變，句尾加「か」。",n:"",
+ e:[["あの {方|かた}は どなたですか。…ミラーさんです。","那位是誰？…是米勒先生。"],["テレサちゃんは {何歳|なんさい}ですか。…{9歳|きゅうさい}です。","德勒莎幾歲？…九歲。"]]},
+{p:"{名詞|めいし}も",t:"～也～",
+ d:"對某主題的敘述與前面對其他主題的敘述相同時，用「も」取代「は」。",n:"",
+ e:[["ミラーさんは {会社員|かいしゃいん}です。グプタさんも {会社員|かいしゃいん}です。","米勒先生是公司職員。古普達先生也是公司職員。"]]},
+{p:"{名詞|めいし}₁の {名詞|めいし}₂",t:"名詞修飾名詞（所屬）",
+ d:"前面的名詞修飾限定後面的名詞時，用「の」連接。第一課中「名詞₁の名詞₂」表示名詞₁（公司）的名詞₂（職員）。",n:"",
+ e:[["ミラーさんは IMCの {社員|しゃいん}です。","米勒先生是IMC公司的職員。"],["ワットさんは さくら{大学|だいがく}の {先生|せんせい}です。","華特先生是櫻花大學的老師。"]]},
+{p:"～さん",t:"稱呼他人的敬稱",
+ d:"日語在聽話人或第三者的姓氏後加「さん」表示敬意，所以不能加在自己的姓氏後。知道聽話人的姓名時，一般不說「あなた」，而是在姓氏後加「さん」。",n:"",
+ e:[["あの {方|かた}は ミラーさんです。","那位是米勒先生。"],["{鈴木|すずき}：ミラーさんは {学生|がくせい}ですか。　ミラー：いいえ、{会社員|かいしゃいん}です。","鈴木：米勒先生，你是學生嗎？　米勒：不，我是公司職員。"]]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b?`<ruby>${a}<rt>${b}</rt></ruby>`:a);
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b||a);
+const hasK=s=>/\{/.test(s);
+const cards={v:V.map((x,i)=>({id:'v'+i,k:'v',w:x[0],m:x[1],e:x[2],c:x[3]})),g:G.map((x,i)=>({id:'g'+i,k:'g',...x}))};
+const S={mode:'v',pool:[],queue:[],i:0,round:1,known:0,miss:[],hist:[],flipped:false,total:0};
+const $=id=>document.getElementById(id), view=$('view');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=true;
+function start(mode){
+ S.mode=mode;const list=mode==='a'?[...cards.v,...cards.g]:cards[mode];
+ S.total=list.length;S.round=1;S.done=0;newRound(order?list.slice():shuf(list));
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+}
+function newRound(list){S.queue=list;S.i=0;S.known=0;S.miss=[];S.hist=[];render()}
+function say(t,ev){ev&&ev.stopPropagation();try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function front(c){
+ if(c.k==='v')return `<div class="tag"><span>單字</span><button class="say" data-t="${esc(kana(c.w))}" aria-label="朗讀">🔊</button></div>
+ <div class="word jp">${rb(c.w)}</div><div class="kana jp">${hasK(c.w)?esc(kana(c.w)):'&nbsp;'}</div>
+ <div class="ex jp"><div class="lbl">例句</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
+ return `<div class="tag"><span>文法</span><button class="say" data-t="${esc(c.e.map(x=>kana(x[0])).join('。'))}" aria-label="朗讀">🔊</button></div>
+ <div class="pat jp">${rb(c.p)}</div>
+ <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
+}
+function back(c){
+ if(c.k==='v')return `<div class="tag"><span>中文</span></div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
+ <div class="ex"><div class="lbl">例句翻譯</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
+ return `<div class="tag"><span>文法說明・${esc(c.t)}</span></div><div class="bx"><p style="margin-top:10px">${esc(c.d)}</p>${c.n?`<div class="note">註：${esc(c.n)}</div>`:''}</div>
+ <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
+}
+function top(){const r=S.total-S.done;$('rd').textContent=`第 ${S.round} 輪`;
+ $('ct').innerHTML=`本輪 <b>${Math.min(S.i+1,S.queue.length)}</b> / ${S.queue.length}　・　已會 <b>${S.done}</b> / ${S.total}`;
+ $('pg').style.width=(S.done/S.total*100)+'%'}
+function render(){
+ top();
+ if(S.i>=S.queue.length)return summary();
+ const c=S.queue[S.i];S.flipped=false;
+ view.innerHTML=`<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
+ <div class="ctl"><button id="bk">← 會了</button><button id="bf">翻面</button><button id="bn">不會 →</button></div>
+ <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌重來</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button></div>
+ <div class="hint">左滑＝會了（移出）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以</div>`;
+ bind();
+}
+function flip(){S.flipped=!S.flipped;$('cd').classList.toggle('back',S.flipped)}
+function act(knew){
+ const c=S.queue[S.i],cd=$('cd');if(!cd||cd.dataset.go)return;cd.dataset.go=1;
+ S.hist.push({i:S.i,knew});knew?(S.known++,S.done++):S.miss.push(c);
+ const dx=knew?-1:1;
+ cd.style.transition='transform .3s ease-in,opacity .3s';cd.style.transform=`translateX(${dx*130}%) rotate(${dx*18}deg)`;cd.style.opacity=0;
+ cd.querySelector(knew?'.stamp.k':'.stamp.n').style.opacity=1;
+ setTimeout(()=>{S.i++;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
+}
+function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--}else S.miss.pop();render()}
+function summary(){
+ const n=S.queue.length,left=S.miss.length;
+ if(!left){view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>全部 ${S.total} 張都會了，共花了 ${S.round} 輪。</p>
+ <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div><div><b>${S.round}</b>輪數</div></div>
+ <button class="big" id="again">從頭再練一次</button></div>`;$('again').onclick=()=>start(S.mode);return}
+ view.innerHTML=`<div class="done"><h2>第 ${S.round} 輪結束</h2><p>本輪會了 ${S.known} 張，還有 ${left} 張要再複習。</p>
+ <div class="stats"><div><b>${n}</b>本輪張數</div><div class="g"><b>${S.known}</b>會了</div><div class="r"><b>${left}</b>不會</div></div>
+ <div class="miss jp">${S.miss.map(c=>c.k==='v'?`${rb(c.w)}　<span style="color:var(--mute)">${esc(c.m)}</span>`:rb(c.p)).join('<br>')}</div>
+ <button class="big" id="nx">開始第 ${S.round+1} 輪（${left} 張）</button></div>`;
+ $('nx').onclick=()=>{S.round++;newRound(shuf(S.miss))};$('nx').focus();
+}
+function bind(){
+ const cd=$('cd');let x0=0,y0=0,dx=0,down=false,moved=false,id=null;
+ cd.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;down=true;moved=false;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;cd.classList.add('drag');cd.style.transition='none'});
+ cd.addEventListener('pointermove',e=>{if(!down||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;try{cd.setPointerCapture(id)}catch(_){}}
+  if(!moved)return;cd.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;
+  const w=cd.offsetWidth*.3;cd.querySelector('.stamp.k').style.opacity=Math.max(0,-dx/w);cd.querySelector('.stamp.n').style.opacity=Math.max(0,dx/w)});
+ const up=e=>{if(!down)return;down=false;cd.classList.remove('drag');
+  if(moved&&Math.abs(dx)>cd.offsetWidth*.25)return act(dx<0);
+  cd.style.transition='transform .2s';cd.style.transform='';cd.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+  if(!moved&&e.type==='pointerup')flip()};
+ cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
+ cd.querySelectorAll('.say').forEach(b=>b.addEventListener('click',e=>say(b.dataset.t,e)));
+ $('bk').onclick=()=>act(true);$('bn').onclick=()=>act(false);$('bf').onclick=flip;$('bu').onclick=undo;
+ $('bs').onclick=()=>{order=false;start(S.mode)};
+ $('bo').onclick=()=>{order=!order;start(S.mode)};
+}
+document.addEventListener('keydown',e=>{if(!$('cd'))return;if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+start('v');
+}
+</script>
+</body>
+</html>
