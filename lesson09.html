@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家的日本語 第九課圖卡</title>
+<meta name="claude:search" content="大家的日本語第九課的單字與文法閃卡練習網頁。卡片正面是標有假名讀音的日文單字或文法與例句，點一下翻到背面看中文翻譯；左滑代表會了，右滑代表不會，不會的卡片在下一輪再複習。Japanese flashcards with furigana, swipe to review, like a spaced repetition card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#15171f);--card:light-dark(#fffdf8,#1f2230);--ink:light-dark(#1b1a17,#efeae0);--mute:light-dark(#6b665c,#a7a296);--red:light-dark(#c8372d,#ff6b5c);--blue:light-dark(#24418f,#8fa8ff);--line:light-dark(#e3dccd,#323648);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Zen Maru Gothic",sans-serif;overflow-x:clip;min-height:100vh}
+.jp{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+ruby rt{font-size:.5em;color:var(--mute);font-weight:500}
+header{background:var(--red);color:#fff;padding:14px 16px 12px}
+header .in{max-width:640px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ttl{display:flex;align-items:center;gap:10px}
+.home{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:#fff;color:var(--red);font:700 15px "Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.home:hover{opacity:.9}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{font:700 22px/1.1 "Zen Maru Gothic",sans-serif;margin:0}
+h1 small{font-size:14px;opacity:.85;font-weight:500;margin-left:6px}
+.tabs{display:flex;gap:6px}
+.tabs button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;font:600 15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+main{max-width:640px;margin:auto;padding:14px 16px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
+.bar b{color:var(--ink)}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.stage{position:relative;height:min(62vh,500px);min-height:380px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0;perspective:1400px;cursor:grab}
+.card.drag{cursor:grabbing}
+.flip{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.back .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(40,30,10,.12);padding:22px 22px 18px;display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag span{background:var(--bg);border-radius:99px;padding:2px 10px}
+.word{font-size:clamp(34px,9vw,50px);line-height:1.5;text-align:center;margin:auto 0 6px;font-weight:700}
+.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:auto}
+.ex{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:20px;line-height:2.1}
+.ex p{margin:0 0 4px}
+.own{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;line-height:1.7;color:var(--mute);font-weight:normal;vertical-align:1px}
+.lbl{font-size:13px;color:var(--red);font-weight:600;margin-bottom:2px;font-family:"Noto Sans TC",sans-serif}
+.pat{font-size:clamp(22px,6vw,30px);line-height:2;font-weight:700;text-align:center;margin:18px 0 6px}
+.mean{font-size:clamp(28px,7vw,38px);font-weight:600;text-align:center;margin:auto 0 8px;line-height:1.3}
+.sub{text-align:center;color:var(--mute);margin-bottom:auto}
+.bx{font-size:17px;line-height:1.7}
+.bx p{margin:0 0 6px}
+.note{font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;cursor:pointer;font-size:15px}
+.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font:700 24px "Noto Sans TC",sans-serif;opacity:0;pointer-events:none;z-index:3;transform:rotate(-10deg)}
+.stamp.k{left:20px;color:var(--ok)}
+.stamp.n{right:20px;color:var(--red);transform:rotate(10deg)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:16px}
+.ctl button{min-height:52px;border-radius:14px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer;border:2px solid}
+#bk{background:var(--ok);border-color:var(--ok);color:#fff}
+#bn{background:transparent;border-color:var(--red);color:var(--red)}
+#bf{background:transparent;border-color:var(--line);color:var(--ink);padding:0 14px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tools button,.tools label{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;font:14px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 20px}
+.done h2{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:12px 4px}
+.stats b{display:block;font-size:30px;line-height:1.2}
+.stats .g b{color:var(--ok)}.stats .r b{color:var(--red)}
+.miss{text-align:left;font-size:15px;line-height:1.9;max-height:180px;overflow:auto;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:16px}
+.big{background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;padding:0 28px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.flip,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="ttl"><a class="home" href="index.html" aria-label="返回目錄">‹ 目錄</a><h1 class="jp">第９課 <small>大家的日本語・圖卡</small></h1></div>
+<div class="tabs" role="group" aria-label="卡組">
+<button data-m="v" aria-pressed="true">單字</button>
+<button data-m="g" aria-pressed="false">文法</button>
+<button data-m="a" aria-pressed="false">全部</button>
+</div>
+</div></header>
+<main>
+<div class="bar"><span id="rd">第 1 輪</span><span id="ct"></span></div>
+<div class="prog"><i id="pg"></i></div>
+<div id="view"></div>
+</main>
+<script>
+{
+const V=[
+["わかります","了解，明白，懂","{田中|たなか}さんは インドネシア{語|ご}が わかりますか。…いいえ、{全然|ぜんぜん} わかりません。","田中先生懂印尼語嗎？…不，完全不懂。"],
+["あります","有","わたしは カメラが あります。","我有相機。"],
+["{好|す}き［な］","喜歡的，愛好的","お{酒|さけ}が {好|す}きですか。…いいえ、{好|す}きじゃ ありません。","你喜歡喝酒嗎？…不，不喜歡。"],
+["{嫌|きら}い［な］","討厭的，不喜歡的","{歌|うた}が {下手|へた}ですから、カラオケが {嫌|きら}いです。","因為唱歌唱得不好，所以討厭卡拉OK。"],
+["{上手|じょうず}［な］","好的，高明的","カリナさんは {絵|え}が {上手|じょうず}ですか。…はい、とても {上手|じょうず}です。","卡莉娜小姐很會畫畫嗎？…是的，畫得非常好。"],
+["{下手|へた}［な］","不行的，笨拙的","{字|じ}が {下手|へた}ですから、ワープロで {手紙|てがみ}を {書|か}きます。","因為字寫得不好，所以用文書處理機寫信。"],
+["{料理|りょうり}","料理，菜","わたしは イタリア{料理|りょうり}が {好|す}きです。","我喜歡義大利菜。"],
+["{飲|の}み{物|もの}","飲料","どんな {飲|の}み{物|もの}が {好|す}きですか。…コーヒーが {好|す}きです。","你喜歡什麼飲料？…我喜歡咖啡。",1],
+["スポーツ（～を します）","運動，體育（做運動）","どんな スポーツが {好|す}きですか。…サッカーが {好|す}きです。","你喜歡什麼運動？…我喜歡足球。"],
+["{野球|やきゅう}（～を します）","棒球（打棒球）","ミラーさんは どんな スポーツが {好|す}きですか。…{野球|やきゅう}が {好|す}きです。","米勒先生喜歡什麼運動？…喜歡棒球。"],
+["ダンス（～を します）","跳舞，舞蹈（跳舞）","{山田|やまだ}さんは ダンスが {好|す}きです。","山田先生喜歡跳舞。"],
+["{音楽|おんがく}","音樂","{山田|やまだ}さんは {先生|せんせい}と いっしょに {音楽|おんがく}を {聞|き}きました。","山田先生和老師一起聽了音樂。"],
+["{歌|うた}","歌曲，歌","{佐藤|さとう}さんは {歌|うた}が {上手|じょうず}です。","佐藤小姐很會唱歌。"],
+["クラシック","古典音樂","クラシックの コンサートの チケットを もらいました。いっしょに {行|い}きませんか。","我拿到了古典音樂會的票。要不要一起去？"],
+["ジャズ","爵士樂","わたしは ジャズが {好|す}きです。","我喜歡爵士樂。",1],
+["コンサート","音樂會，演奏會","{小沢征爾|おざわせいじ}の コンサート、いっしょに いかがですか。","小澤征爾的音樂會，要不要一起去？"],
+["カラオケ","卡拉OK","ミラーさんは カラオケが {好|す}きですか。…いいえ、あまり {好|す}きじゃ ありません。","米勒先生喜歡卡拉OK嗎？…不，不太喜歡。"],
+["{歌舞伎|かぶき}","歌舞伎（日本的傳統戲劇）","{歌舞伎|かぶき}の チケットを もらいました。いっしょに {行|い}きませんか。","我拿到了歌舞伎的票。要不要一起去？"],
+["{絵|え}","畫","{絵|え}が {好|す}きですか。…ええ、{好|す}きです。","你喜歡畫嗎？…是的，喜歡。"],
+["{字|じ}","字","きれいな {字|じ}ですね。","字寫得真漂亮呢。",1],
+["{漢字|かんじ}","漢字","マリアさんは {漢字|かんじ}が {全然|ぜんぜん} わかりません。","瑪莉亞小姐完全不懂漢字。"],
+["ひらがな","平假名","わたしは ひらがなが わかります。","我懂平假名。"],
+["かたかな","片假名","マリアさんは かたかなが わかりますか。…はい、{少|すこ}し わかります。","瑪莉亞小姐懂片假名嗎？…是的，懂一點。"],
+["ローマ{字|じ}","羅馬拼音","ローマ{字|じ}で {名前|なまえ}を {書|か}きます。","用羅馬拼音寫名字。",1],
+["{細|こま}かい お{金|かね}","零錢","{細|こま}かい お{金|かね}が ありますか。…いいえ、ありません。","你有零錢嗎？…不，沒有。"],
+["チケット","票","{先生|せんせい}の {誕生日|たんじょうび}に コンサートの チケットを あげました。","在老師生日時送了音樂會的票。"],
+["{時間|じかん}","時間","{時間|じかん}が ありませんから、タクシーで {行|い}きます。","因為沒有時間，所以搭計程車去。"],
+["{用事|ようじ}","（必須辦的）事情，工作","すみません。{来週|らいしゅう}の {土曜日|どようび}は {用事|ようじ}が ありますから。","很抱歉，下週六我有事。"],
+["{約束|やくそく}","約定，承諾","{日曜日|にちようび}は {友達|ともだち}と {約束|やくそく}が あります。","星期天和朋友有約。"],
+["ご{主人|しゅじん}","（他人的）丈夫","どうして ご{主人|しゅじん}は テニスを しませんか。…{夫|おっと}は スポーツが {嫌|きら}いですから。","為什麼您先生不打網球呢？…因為我丈夫討厭運動。"],
+["{夫|おっと}／{主人|しゅじん}","（自己的）丈夫","{夫|おっと}は {料理|りょうり}が {上手|じょうず}です。","我丈夫很會做菜。",1],
+["{奥|おく}さん","（他人的）妻子","{松田|まつだ}さんの {奥|おく}さんは どんな {人|ひと}ですか。…{親切|しんせつ}な {人|ひと}です。","松田先生的太太是什麼樣的人？…是很親切的人。"],
+["{妻|つま}／{家内|かない}","（自己的）妻子","{妻|つま}は {中国語|ちゅうごくご}が わかります。","我太太懂中文。",1],
+["{子|こ}ども","小孩","きょうは {子|こ}どもの {誕生日|たんじょうび}ですから、{早|はや}く {帰|かえ}ります。","今天是孩子的生日，所以要早點回去。"],
+["よく","很，十分","シュミットさんは {英語|えいご}が よく わかります。","施密特先生很懂英語。"],
+["だいたい","大致，大概","サントスさんは {日本語|にほんご}が だいたい わかります。","山多斯先生大致懂日語。"],
+["たくさん","很多","あの {人|ひと}は お{金|かね}が たくさん あります。","那個人有很多錢。"],
+["{少|すこ}し","少，稍微","わたしは {日本語|にほんご}が {少|すこ}し わかります。","我懂一點日語。"],
+["{全然|ぜんぜん}","完全，一點也（用於否定句）","{山田|やまだ}さんは フランス{語|ご}が {全然|ぜんぜん} わかりません。","山田先生完全不懂法語。"],
+["{早|はや}く／{速|はや}く","早些，快些","どうして きのう {早|はや}く {帰|かえ}りましたか。…{用事|ようじ}が ありましたから。","昨天為什麼早早回去了？…因為有事。"],
+["～から、～","因為～（所以～）","{時間|じかん}が ありませんから、{新聞|しんぶん}を {読|よ}みません。","因為沒有時間，所以不看報紙。"],
+["どうして","為什麼","どうして {京都|きょうと}へ {行|い}きませんか。…{約束|やくそく}が ありますから。","為什麼不去京都？…因為有約。"],
+["{残念|ざんねん}です［ね］。","真遺憾（呀）。","ええ、{友達|ともだち}と {約束|やくそく}が ありますから。…そうですか。{残念|ざんねん}ですね。","是的，因為和朋友有約。…這樣啊，真遺憾。"],
+["すみません。","很抱歉。","すみません。{来週|らいしゅう}の {土曜日|どようび}は {仕事|しごと}が ありますから。","很抱歉，下週六我要工作。"],
+["もしもし","喂（用於打電話時）","もしもし、ミラーです。","喂，我是米勒。"],
+["ああ","啊","ああ、ミラーさん、こんばんは。お{元気|げんき}ですか。","啊，米勒先生，晚安。你好嗎？"],
+["いっしょに いかがですか。","一起來如何？","あのう、{木村|きむら}さん、{小沢征爾|おざわせいじ}の コンサート、いっしょに いかがですか。","那個，木村小姐，小澤征爾的音樂會，要不要一起去？"],
+["［～は］ちょっと……。","〔～〕稍微有點困難（拒絕的表達）。","{金曜日|きんようび}ですか。{金曜日|きんようび}の {晩|ばん}は ちょっと……。","星期五嗎？星期五晚上有點不方便……。"],
+["だめですか。","不行嗎？","だめですか。…ええ、{友達|ともだち}と {約束|やくそく}が ありますから、……。","不行嗎？…嗯，因為和朋友有約……。"],
+["また {今度|こんど} お{願|ねが}いします。","下次請再叫我。（委婉拒絕對方的邀請）","ええ。また {今度|こんど} お{願|ねが}いします。","嗯，下次請再約我。"],
+["{小沢征爾|おざわせいじ}","小澤征爾（1935～，日本著名的指揮家）","{小沢征爾|おざわせいじ}の コンサートは {来週|らいしゅう}の {金曜日|きんようび}の {晩|ばん}です。","小澤征爾的音樂會在下週五晚上。"]
+];
+const G=[
+{p:"{名詞|めいし}が あります／わかります",t:"表示對象的「が」（1）",
+ d:"帶受詞的動詞，原則上受詞後面用助詞「を」，但「あります」「わかります」的對象要用「が」表示。",n:"助詞「が」多用在表示嗜好、希求、能力、所有等的動詞或形容詞上。",
+ e:[["わたしは {日本語|にほんご}が わかります。","我懂日語。"],["わたしは {車|くるま}が あります。","我有車。"],["{細|こま}かい お{金|かね}が ありますか。…いいえ、ありません。","你有零錢嗎？…不，沒有。"]]},
+{p:"{名詞|めいし}が {好|す}きです／{嫌|きら}いです／{上手|じょうず}です／{下手|へた}です",t:"表示對象的「が」（2）",
+ d:"「すきです」「きらいです」「じょうずです」「へたです」這類形容詞要表示對象時，也用「が」。",n:"",
+ e:[["わたしは イタリア{料理|りょうり}が {好|す}きです。","我喜歡義大利菜。"],["お{酒|さけ}が {好|す}きですか。…いいえ、{好|す}きじゃ ありません。","你喜歡喝酒嗎？…不，不喜歡。"],["カリナさんは {絵|え}が {上手|じょうず}ですか。…はい、とても {上手|じょうず}です。","卡莉娜小姐很會畫畫嗎？…是的，畫得非常好。"]]},
+{p:"どんな {名詞|めいし}",t:"詢問具體的名稱",
+ d:"「どんな」除了第8課學過的用法（詢問性質、狀態）之外，也用在詢問某個名詞範疇內的事物或事情的具體名稱上。",n:"",
+ e:[["どんな スポーツが {好|す}きですか。…サッカーが {好|す}きです。","你喜歡什麼運動？…我喜歡足球。"],["カリナさんは どんな {料理|りょうり}が {好|す}きですか。…{韓国料理|かんこくりょうり}が {好|す}きです。","卡莉娜小姐喜歡什麼料理？…喜歡韓國料理。"]]},
+{p:"よく／だいたい／{少|すこ}し わかります・あまり／{全然|ぜんぜん} わかりません",t:"表示程度的副詞",
+ d:"這些副詞放在所修飾的動詞之前。程度由大到小：よく（肯定）→ だいたい（肯定）→ すこし（肯定）→ あまり（否定）→ ぜんぜん（否定）。",n:"「あまり」「ぜんぜん」後面要接否定形。",
+ e:[["{英語|えいご}が よく わかります。","我精通英語。"],["{英語|えいご}が {少|すこ}し わかります。","我懂一點英語。"],["{英語|えいご}が あまり わかりません。","我不太懂英語。"],["マリアさんは {漢字|かんじ}が {全然|ぜんぜん} わかりません。","瑪莉亞小姐完全不懂漢字。"]]},
+{p:"たくさん／{少|すこ}し あります・あまり／{全然|ぜんぜん} ありません",t:"表示數量的副詞",
+ d:"表示量的副詞同樣放在動詞之前。由多到少：たくさん（肯定）→ すこし（肯定）→ あまり（否定）→ ぜんぜん（否定）。",n:"",
+ e:[["お{金|かね}が たくさん あります。","有很多錢。"],["お{金|かね}が {全然|ぜんぜん} ありません。","完全沒有錢。"]]},
+{p:"{少|すこ}し／{全然|ぜんぜん} ＋ {形容詞|けいようし}",t:"副詞修飾形容詞",
+ d:"「すこし」和「ぜんぜん」也可以修飾形容詞。",n:"「ぜんぜん」後面接否定形。",
+ e:[["ここは {少|すこ}し {寒|さむ}いです。","這裡有點冷。"],["あの {映画|えいが}は {全然|ぜんぜん} おもしろくないです。","那部電影一點都不好看。"]]},
+{p:"{文|ぶん}1から、{文|ぶん}2",t:"表示原因、理由",
+ d:"「から」將兩個句子連接成一個句子，句1是句2的原因、理由。",n:"也可以先說句2，再以「句1から」的形式補充理由。",
+ e:[["{時間|じかん}が ありませんから、{新聞|しんぶん}を {読|よ}みません。","沒有時間，所以不看報紙。"],["{毎朝|まいあさ} {新聞|しんぶん}を {読|よ}みますか。…いいえ、{読|よ}みません。{時間|じかん}が ありませんから。","每天早上看報紙嗎？…不看，因為沒有時間。"]]},
+{p:"どうして ～か。…～から。",t:"詢問原因",
+ d:"用疑問詞「どうして」詢問原因。回答時句尾加「から」。",n:"詢問對方原因時，不重複對方說的話，只說「どうしてですか」也可以。",
+ e:[["どうして {朝|あさ} {新聞|しんぶん}を {読|よ}みませんか。…{時間|じかん}が ありませんから。","為什麼早上不看報紙呢？…因為沒有時間。"],["きょうは {早|はや}く {帰|かえ}ります。…どうしてですか。…{子|こ}どもの {誕生日|たんじょうび}ですから。","今天要早點回去。…為什麼？…因為今天是孩子的生日。"]]}
+];
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b?`<ruby>${a}<rt>${b}</rt></ruby>`:a);
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b||a);
+const hasK=s=>/\{/.test(s);
+const cards={v:V.map((x,i)=>({id:'v'+i,k:'v',w:x[0],m:x[1],e:x[2],c:x[3],o:x[4]})),g:G.map((x,i)=>({id:'g'+i,k:'g',...x}))};
+const S={mode:'v',pool:[],queue:[],i:0,round:1,known:0,miss:[],hist:[],flipped:false,total:0};
+const $=id=>document.getElementById(id), view=$('view');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=true;
+function start(mode){
+ S.mode=mode;const list=mode==='a'?[...cards.v,...cards.g]:cards[mode];
+ S.total=list.length;S.round=1;S.done=0;newRound(order?list.slice():shuf(list));
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+}
+function newRound(list){S.queue=list;S.i=0;S.known=0;S.miss=[];S.hist=[];render()}
+function say(t,ev){ev&&ev.stopPropagation();try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function front(c){
+ if(c.k==='v')return `<div class="tag"><span>單字</span><button class="say" data-t="${esc(kana(c.w))}" aria-label="朗讀">🔊</button></div>
+ <div class="word jp">${rb(c.w)}</div><div class="kana jp">${hasK(c.w)?esc(kana(c.w)):'&nbsp;'}</div>
+ <div class="ex jp"><div class="lbl">例句${c.o?'<span class="own">自編・非課本</span>':''}</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
+ return `<div class="tag"><span>文法</span><button class="say" data-t="${esc(c.e.map(x=>kana(x[0])).join('。'))}" aria-label="朗讀">🔊</button></div>
+ <div class="pat jp">${rb(c.p)}</div>
+ <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
+}
+function back(c){
+ if(c.k==='v')return `<div class="tag"><span>中文</span></div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
+ <div class="ex"><div class="lbl">例句翻譯${c.o?'<span class="own">自編・非課本</span>':''}</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
+ return `<div class="tag"><span>文法說明・${esc(c.t)}</span></div><div class="bx"><p style="margin-top:10px">${esc(c.d)}</p>${c.n?`<div class="note">註：${esc(c.n)}</div>`:''}</div>
+ <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
+}
+function top(){const r=S.total-S.done;$('rd').textContent=`第 ${S.round} 輪`;
+ $('ct').innerHTML=`本輪 <b>${Math.min(S.i+1,S.queue.length)}</b> / ${S.queue.length}　・　已會 <b>${S.done}</b> / ${S.total}`;
+ $('pg').style.width=(S.done/S.total*100)+'%'}
+function render(){
+ top();
+ if(S.i>=S.queue.length)return summary();
+ const c=S.queue[S.i];S.flipped=false;
+ view.innerHTML=`<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
+ <div class="ctl"><button id="bk">← 會了</button><button id="bf">翻面</button><button id="bn">不會 →</button></div>
+ <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌重來</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button></div>
+ <div class="hint">左滑＝會了（移出）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以</div>`;
+ bind();
+}
+function flip(){S.flipped=!S.flipped;$('cd').classList.toggle('back',S.flipped)}
+function act(knew){
+ const c=S.queue[S.i],cd=$('cd');if(!cd||cd.dataset.go)return;cd.dataset.go=1;
+ S.hist.push({i:S.i,knew});knew?(S.known++,S.done++):S.miss.push(c);
+ const dx=knew?-1:1;
+ cd.style.transition='transform .3s ease-in,opacity .3s';cd.style.transform=`translateX(${dx*130}%) rotate(${dx*18}deg)`;cd.style.opacity=0;
+ cd.querySelector(knew?'.stamp.k':'.stamp.n').style.opacity=1;
+ setTimeout(()=>{S.i++;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
+}
+function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--}else S.miss.pop();render()}
+function summary(){
+ const n=S.queue.length,left=S.miss.length;
+ if(!left){view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>全部 ${S.total} 張都會了，共花了 ${S.round} 輪。</p>
+ <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div><div><b>${S.round}</b>輪數</div></div>
+ <button class="big" id="again">從頭再練一次</button></div>`;$('again').onclick=()=>start(S.mode);return}
+ view.innerHTML=`<div class="done"><h2>第 ${S.round} 輪結束</h2><p>本輪會了 ${S.known} 張，還有 ${left} 張要再複習。</p>
+ <div class="stats"><div><b>${n}</b>本輪張數</div><div class="g"><b>${S.known}</b>會了</div><div class="r"><b>${left}</b>不會</div></div>
+ <div class="miss jp">${S.miss.map(c=>c.k==='v'?`${rb(c.w)}　<span style="color:var(--mute)">${esc(c.m)}</span>`:rb(c.p)).join('<br>')}</div>
+ <button class="big" id="nx">開始第 ${S.round+1} 輪（${left} 張）</button></div>`;
+ $('nx').onclick=()=>{S.round++;newRound(shuf(S.miss))};$('nx').focus();
+}
+function bind(){
+ const cd=$('cd');let x0=0,y0=0,dx=0,down=false,moved=false,id=null;
+ cd.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;down=true;moved=false;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;cd.classList.add('drag');cd.style.transition='none'});
+ cd.addEventListener('pointermove',e=>{if(!down||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;try{cd.setPointerCapture(id)}catch(_){}}
+  if(!moved)return;cd.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;
+  const w=cd.offsetWidth*.3;cd.querySelector('.stamp.k').style.opacity=Math.max(0,-dx/w);cd.querySelector('.stamp.n').style.opacity=Math.max(0,dx/w)});
+ const up=e=>{if(!down)return;down=false;cd.classList.remove('drag');
+  if(moved&&Math.abs(dx)>cd.offsetWidth*.25)return act(dx<0);
+  cd.style.transition='transform .2s';cd.style.transform='';cd.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+  if(!moved&&e.type==='pointerup')flip()};
+ cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
+ cd.querySelectorAll('.say').forEach(b=>b.addEventListener('click',e=>say(b.dataset.t,e)));
+ $('bk').onclick=()=>act(true);$('bn').onclick=()=>act(false);$('bf').onclick=flip;$('bu').onclick=undo;
+ $('bs').onclick=()=>{order=false;start(S.mode)};
+ $('bo').onclick=()=>{order=!order;start(S.mode)};
+}
+document.addEventListener('keydown',e=>{if(!$('cd'))return;if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+start('v');
+}
+</script>
+</body>
+</html>
