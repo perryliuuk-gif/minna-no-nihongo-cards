@@ -39,7 +39,8 @@ main{max-width:640px;margin:auto;padding:14px 16px 32px}
 .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tag span{background:var(--bg);border-radius:99px;padding:2px 10px}
 .word{font-size:clamp(34px,9vw,50px);line-height:1.5;text-align:center;margin:auto 0 6px;font-weight:700}
-.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:auto}
+.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:10px}
+.sayrow{text-align:center;margin-bottom:auto}
 .ex{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:20px;line-height:2.1}
 .ex p{margin:0 0 4px}
 .own{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;line-height:1.7;color:var(--mute);font-weight:normal;vertical-align:1px}
@@ -51,7 +52,14 @@ main{max-width:640px;margin:auto;padding:14px 16px 32px}
 .bx p{margin:0 0 6px}
 .note{font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
 .hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
-.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;cursor:pointer;font-size:15px}
+.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;padding:0 10px;cursor:pointer;font:15px "Noto Sans TC",sans-serif;vertical-align:middle;-webkit-tap-highlight-color:transparent}
+.say.sw{min-height:42px;padding:0 18px;font-size:16px;font-weight:600;border-color:var(--blue);color:var(--blue)}
+.lbl .say,.ex p .say{min-height:30px;min-width:34px;padding:0 6px;font-size:13px;margin-left:6px}
+.say.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.notts .say{display:none}
+.resume{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;text-align:center}
+.resume b{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.6;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font:700 24px "Noto Sans TC",sans-serif;opacity:0;pointer-events:none;z-index:3;transform:rotate(-10deg)}
 .stamp.k{left:20px;color:var(--ok)}
 .stamp.n{right:20px;color:var(--red);transform:rotate(10deg)}
@@ -169,59 +177,97 @@ const rb=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b?`<ruby>${a}<rt>${
 const kana=s=>s.replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b||a);
 const hasK=s=>/\{/.test(s);
 const cards={v:V.map((x,i)=>({id:'v'+i,k:'v',w:x[0],m:x[1],e:x[2],c:x[3],o:x[4]})),g:G.map((x,i)=>({id:'g'+i,k:'g',...x}))};
+// 進度記憶：「會了」的卡片存在這台裝置的瀏覽器裡（localStorage），下次打開只出現還不會的卡；按「重新開始」才清除
+const PK='mnn-progress-'+((location.pathname.match(/lesson(\d+)/i)||[])[1]||document.title);
+const cid=c=>c.k==='v'?'v:'+c.w+'|'+c.m:'g:'+c.p;
+const ALL=[...cards.v,...cards.g],MN={v:'單字',g:'文法',a:'全部'};
+const KN=(()=>{try{const d=JSON.parse(localStorage.getItem(PK)||'{}'),ok=new Set(ALL.map(cid));return new Set((Array.isArray(d.known)?d.known:[]).filter(x=>ok.has(x)))}catch(e){return new Set()}})();
+function saveKN(){try{localStorage.setItem(PK,JSON.stringify({known:[...KN],total:ALL.length,t:Date.now()}))}catch(e){}}
 const S={mode:'v',pool:[],queue:[],i:0,round:1,known:0,miss:[],hist:[],flipped:false,total:0};
 const $=id=>document.getElementById(id), view=$('view');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let order=true;
 function start(mode){
- S.mode=mode;const list=mode==='a'?[...cards.v,...cards.g]:cards[mode];
- S.total=list.length;S.round=1;S.done=0;newRound(order?list.slice():shuf(list));
+ S.mode=mode;const all=mode==='a'?ALL:cards[mode],list=all.filter(c=>!KN.has(cid(c)));
+ S.total=all.length;S.round=1;S.done=S.prev=all.length-list.length;
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ if(!list.length){S.queue=[];S.i=0;S.known=0;S.miss=[];S.hist=[];hush();top();return allDone(true)}
+ newRound(order?list.slice():shuf(list));
+}
+function restart(sure){
+ if(!sure&&!confirm(`確定要重新開始「${MN[S.mode]}」嗎？\n這一組已記住的進度會清除，所有卡片會重新出現。`))return;
+ (S.mode==='a'?ALL:cards[S.mode]).forEach(c=>KN.delete(cid(c)));saveKN();start(S.mode);
+}
+function allDone(fresh){
+ view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>${fresh?`「${MN[S.mode]}」的 ${S.total} 張卡片上次都已經會了。`:`「${MN[S.mode]}」全部 ${S.total} 張都會了${S.prev?`（接續上次進度，這次練了 ${S.round} 輪）`:`，共花了 ${S.round} 輪`}。`}</p>
+ <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div>${fresh?'':`<div><b>${S.round}</b>輪數</div>`}</div>
+ <button class="big" id="again">⟲ 重新開始（清除進度）</button></div>`;$('again').onclick=()=>restart(true);$('again').focus();
 }
 function newRound(list){S.queue=list;S.i=0;S.known=0;S.miss=[];S.hist=[];render()}
-function say(t,ev){ev&&ev.stopPropagation();try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+// 發音：瀏覽器內建語音合成（Web Speech API），不需要音檔
+const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,v:null,ready:false,warned:false,btn:null,auto:localStorage.getItem('mnn-autosay')==='1'};
+if(!TTS.ok)document.documentElement.classList.add('notts');
+function pickVoice(){if(!TTS.ok)return;const vs=speechSynthesis.getVoices();if(!vs.length)return;TTS.ready=true;
+ const ja=vs.filter(v=>/^ja([-_]|$)/i.test(v.lang));
+ TTS.v=ja.find(v=>/google|kyoko|o-ren|otoya|hattori|nanami|haruka|ayumi|sayaka|ichiro|keita/i.test(v.name)&&!/compact/i.test(v.name))||ja.find(v=>v.localService)||ja[0]||null}
+if(TTS.ok){pickVoice();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',pickVoice):(speechSynthesis.onvoiceschanged=pickVoice)}
+const spk=s=>kana(s).replace(/（[^）]*[～〜][^）]*）/g,'').replace(/[（）]/g,'、').replace(/[～〜…［］\[\]]/g,'').replace(/\s+/g,' ').replace(/^[、\s]+|[、\s]+$/g,'');
+const sb=(t,l,a)=>`<button type="button" class="say${l?' sw':''}" data-t="${esc(spk(t))}" aria-label="${a||'播放發音'}" title="${a||'播放發音'}">🔊${l?' '+l:''}</button>`;
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+ t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>t.remove(),5000)}
+function hush(){if(TTS.btn)TTS.btn.classList.remove('on');TTS.btn=null}
+function say(t,ev,btn){ev&&ev.stopPropagation();if(!TTS.ok||!t)return;
+ const ss=speechSynthesis;if(btn&&TTS.btn===btn&&ss.speaking){ss.cancel();hush();return}
+ if(!TTS.v)pickVoice();
+ if(TTS.ready&&!TTS.v&&!TTS.warned){TTS.warned=true;toast('這台裝置找不到日語語音，發音可能不正確。請到系統設定安裝「日本語」語音（iPhone：設定 › 輔助使用 › 朗讀內容 › 聲音；Android：設定 › 文字轉語音），再重新整理頁面。')}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;if(TTS.v)u.voice=TTS.v;
+ u.onend=u.onerror=()=>{if(TTS.btn===btn)hush()};
+ hush();if(btn){TTS.btn=btn;btn.classList.add('on')}
+ try{if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else{ss.resume&&ss.resume();ss.speak(u)}}catch(e){hush()}}
 function front(c){
- if(c.k==='v')return `<div class="tag"><span>單字</span><button class="say" data-t="${esc(kana(c.w))}" aria-label="朗讀">🔊</button></div>
+ if(c.k==='v')return `<div class="tag"><span>單字</span></div>
  <div class="word jp">${rb(c.w)}</div><div class="kana jp">${hasK(c.w)?esc(kana(c.w)):'&nbsp;'}</div>
- <div class="ex jp"><div class="lbl">例句${c.o?'<span class="own">自編・非課本</span>':''}</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
- return `<div class="tag"><span>文法</span><button class="say" data-t="${esc(c.e.map(x=>kana(x[0])).join('。'))}" aria-label="朗讀">🔊</button></div>
+ <div class="sayrow">${sb(c.w,'發音','播放單字發音')}</div>
+ <div class="ex jp"><div class="lbl">例句${c.o?'<span class="own">自編・非課本</span>':''}${sb(c.e,'','播放例句發音')}</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
+ return `<div class="tag"><span>文法</span>${sb(c.e.map(x=>x[0]).join('。'),'全部例句','播放全部例句')}</div>
  <div class="pat jp">${rb(c.p)}</div>
- <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
+ <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}${sb(x[0],'','播放這句例句')}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
 }
 function back(c){
- if(c.k==='v')return `<div class="tag"><span>中文</span></div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
- <div class="ex"><div class="lbl">例句翻譯${c.o?'<span class="own">自編・非課本</span>':''}</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
+ if(c.k==='v')return `<div class="tag"><span>中文</span>${sb(c.w,'','播放單字發音')}</div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
+ <div class="ex"><div class="lbl">例句翻譯${c.o?'<span class="own">自編・非課本</span>':''}${sb(c.e,'','播放例句發音')}</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
  return `<div class="tag"><span>文法說明・${esc(c.t)}</span></div><div class="bx"><p style="margin-top:10px">${esc(c.d)}</p>${c.n?`<div class="note">註：${esc(c.n)}</div>`:''}</div>
- <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
+ <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}${sb(x[0],'','播放這句例句')}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
 }
 function top(){const r=S.total-S.done;$('rd').textContent=`第 ${S.round} 輪`;
  $('ct').innerHTML=`本輪 <b>${Math.min(S.i+1,S.queue.length)}</b> / ${S.queue.length}　・　已會 <b>${S.done}</b> / ${S.total}`;
  $('pg').style.width=(S.done/S.total*100)+'%'}
 function render(){
+ if(TTS.ok&&speechSynthesis.speaking)speechSynthesis.cancel();hush();
  top();
  if(S.i>=S.queue.length)return summary();
  const c=S.queue[S.i];S.flipped=false;
- view.innerHTML=`<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
+ view.innerHTML=`${S.prev&&S.round===1?`<div class="resume" role="status"><span>接續上次進度（剩 <b>${S.total-S.prev}</b> 張，上次已會 ${S.prev} 張）</span></div>`:''}<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
  <div class="ctl"><button id="bk">← 會了</button><button id="bf">翻面</button><button id="bn">不會 →</button></div>
- <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌重來</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button></div>
- <div class="hint">左滑＝會了（移出）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以</div>`;
+ <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌</button><button id="br">⟲ 重新開始</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button>${TTS.ok?`<button id="ba" aria-pressed="${TTS.auto}">🔊 自動發音：${TTS.auto?'開':'關'}</button>`:''}</div>
+ <div class="hint">左滑＝會了（移出，下次打開也不再出現）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以・按 S 聽發音</div>`;
  bind();
+ if(TTS.auto&&c.k==='v')say(spk(c.w),null,$('cd').querySelector('.say.sw'));
 }
 function flip(){S.flipped=!S.flipped;$('cd').classList.toggle('back',S.flipped)}
+function sayCur(){const b=$('cd')&&$('cd').querySelector(S.flipped?'.face.b .say':'.face.f .say');if(b)say(b.dataset.t,null,b)}
 function act(knew){
  const c=S.queue[S.i],cd=$('cd');if(!cd||cd.dataset.go)return;cd.dataset.go=1;
- S.hist.push({i:S.i,knew});knew?(S.known++,S.done++):S.miss.push(c);
+ S.hist.push({i:S.i,knew});knew?(S.known++,S.done++,KN.add(cid(c)),saveKN()):S.miss.push(c);
  const dx=knew?-1:1;
  cd.style.transition='transform .3s ease-in,opacity .3s';cd.style.transform=`translateX(${dx*130}%) rotate(${dx*18}deg)`;cd.style.opacity=0;
  cd.querySelector(knew?'.stamp.k':'.stamp.n').style.opacity=1;
  setTimeout(()=>{S.i++;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
 }
-function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--}else S.miss.pop();render()}
+function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--;KN.delete(cid(S.queue[h.i]));saveKN()}else S.miss.pop();render()}
 function summary(){
  const n=S.queue.length,left=S.miss.length;
- if(!left){view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>全部 ${S.total} 張都會了，共花了 ${S.round} 輪。</p>
- <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div><div><b>${S.round}</b>輪數</div></div>
- <button class="big" id="again">從頭再練一次</button></div>`;$('again').onclick=()=>start(S.mode);return}
+ if(!left)return allDone(false);
  view.innerHTML=`<div class="done"><h2>第 ${S.round} 輪結束</h2><p>本輪會了 ${S.known} 張，還有 ${left} 張要再複習。</p>
  <div class="stats"><div><b>${n}</b>本輪張數</div><div class="g"><b>${S.known}</b>會了</div><div class="r"><b>${left}</b>不會</div></div>
  <div class="miss jp">${S.miss.map(c=>c.k==='v'?`${rb(c.w)}　<span style="color:var(--mute)">${esc(c.m)}</span>`:rb(c.p)).join('<br>')}</div>
@@ -240,13 +286,15 @@ function bind(){
   cd.style.transition='transform .2s';cd.style.transform='';cd.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
   if(!moved&&e.type==='pointerup')flip()};
  cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
- cd.querySelectorAll('.say').forEach(b=>b.addEventListener('click',e=>say(b.dataset.t,e)));
+ cd.querySelectorAll('.say').forEach(b=>{b.addEventListener('click',e=>say(b.dataset.t,e,b));b.addEventListener('pointerup',e=>e.stopPropagation())});
+ if($('ba'))$('ba').onclick=()=>{TTS.auto=!TTS.auto;try{localStorage.setItem('mnn-autosay',TTS.auto?'1':'0')}catch(_){}
+  $('ba').setAttribute('aria-pressed',TTS.auto);$('ba').textContent=`🔊 自動發音：${TTS.auto?'開':'關'}`;if(TTS.auto)sayCur()};
  $('bk').onclick=()=>act(true);$('bn').onclick=()=>act(false);$('bf').onclick=flip;$('bu').onclick=undo;
- $('bs').onclick=()=>{order=false;start(S.mode)};
+ $('bs').onclick=()=>{order=false;start(S.mode)};$('br').onclick=()=>restart();
  $('bo').onclick=()=>{order=!order;start(S.mode)};
 }
 document.addEventListener('keydown',e=>{if(!$('cd'))return;if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
- if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}});
+ if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}else if((e.key==='s'||e.key==='S')&&!e.metaKey&&!e.ctrlKey&&!e.altKey)sayCur()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>start(b.dataset.m));
 start('v');
 }
