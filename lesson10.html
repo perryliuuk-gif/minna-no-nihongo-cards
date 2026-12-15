@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家的日本語 第十課圖卡</title>
+<meta name="claude:search" content="大家的日本語第十課的單字與文法閃卡練習網頁。卡片正面是標有假名讀音的日文單字或文法與例句，點一下翻到背面看中文翻譯；左滑代表會了，右滑代表不會，不會的卡片在下一輪再複習。Japanese flashcards with furigana, swipe to review, like a spaced repetition card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#15171f);--card:light-dark(#fffdf8,#1f2230);--ink:light-dark(#1b1a17,#efeae0);--mute:light-dark(#6b665c,#a7a296);--red:light-dark(#c8372d,#ff6b5c);--blue:light-dark(#24418f,#8fa8ff);--line:light-dark(#e3dccd,#323648);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Zen Maru Gothic",sans-serif;overflow-x:clip;min-height:100vh}
+.jp{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+ruby rt{font-size:.5em;color:var(--mute);font-weight:500}
+header{background:var(--red);color:#fff;padding:14px 16px 12px}
+header .in{max-width:640px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ttl{display:flex;align-items:center;gap:10px}
+.home{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:#fff;color:var(--red);font:700 15px "Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.home:hover{opacity:.9}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{font:700 22px/1.1 "Zen Maru Gothic",sans-serif;margin:0}
+h1 small{font-size:14px;opacity:.85;font-weight:500;margin-left:6px}
+.tabs{display:flex;gap:6px}
+.tabs button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;font:600 15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+main{max-width:640px;margin:auto;padding:14px 16px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
+.bar b{color:var(--ink)}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.stage{position:relative;height:min(62vh,500px);min-height:380px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0;perspective:1400px;cursor:grab}
+.card.drag{cursor:grabbing}
+.flip{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.back .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(40,30,10,.12);padding:22px 22px 18px;display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag span{background:var(--bg);border-radius:99px;padding:2px 10px}
+.word{font-size:clamp(34px,9vw,50px);line-height:1.5;text-align:center;margin:auto 0 6px;font-weight:700}
+.kana{text-align:center;color:var(--mute);font-size:15px;margin-bottom:auto}
+.ex{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:20px;line-height:2.1}
+.ex p{margin:0 0 4px}
+.own{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;line-height:1.7;color:var(--mute);font-weight:normal;vertical-align:1px}
+.lbl{font-size:13px;color:var(--red);font-weight:600;margin-bottom:2px;font-family:"Noto Sans TC",sans-serif}
+.pat{font-size:clamp(22px,6vw,30px);line-height:2;font-weight:700;text-align:center;margin:18px 0 6px}
+.mean{font-size:clamp(28px,7vw,38px);font-weight:600;text-align:center;margin:auto 0 8px;line-height:1.3}
+.sub{text-align:center;color:var(--mute);margin-bottom:auto}
+.bx{font-size:17px;line-height:1.7}
+.bx p{margin:0 0 6px}
+.note{font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.say{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;min-height:34px;cursor:pointer;font-size:15px}
+.stamp{position:absolute;top:22px;padding:4px 14px;border:3px solid;border-radius:10px;font:700 24px "Noto Sans TC",sans-serif;opacity:0;pointer-events:none;z-index:3;transform:rotate(-10deg)}
+.stamp.k{left:20px;color:var(--ok)}
+.stamp.n{right:20px;color:var(--red);transform:rotate(10deg)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:16px}
+.ctl button{min-height:52px;border-radius:14px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer;border:2px solid}
+#bk{background:var(--ok);border-color:var(--ok);color:#fff}
+#bn{background:transparent;border-color:var(--red);color:var(--red)}
+#bf{background:transparent;border-color:var(--line);color:var(--ink);padding:0 14px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tools button,.tools label{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;font:14px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 20px}
+.done h2{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:12px 4px}
+.stats b{display:block;font-size:30px;line-height:1.2}
+.stats .g b{color:var(--ok)}.stats .r b{color:var(--red)}
+.miss{text-align:left;font-size:15px;line-height:1.9;max-height:180px;overflow:auto;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:16px}
+.big{background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;padding:0 28px;font:600 17px "Noto Sans TC",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.flip,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="ttl"><a class="home" href="index.html" aria-label="返回目錄">‹ 目錄</a><h1 class="jp">第１０課 <small>大家的日本語・圖卡</small></h1></div>
+<div class="tabs" role="group" aria-label="卡組">
+<button data-m="v" aria-pressed="true">單字</button>
+<button data-m="g" aria-pressed="false">文法</button>
+<button data-m="a" aria-pressed="false">全部</button>
+</div>
+</div></header>
+<main>
+<div class="bar"><span id="rd">第 1 輪</span><span id="ct"></span></div>
+<div class="prog"><i id="pg"></i></div>
+<div id="view"></div>
+</main>
+<script>
+{
+const V=[
+["います","有，在（表示生物的存在）","あそこに {佐藤|さとう}さんが います。","佐藤小姐在那裡。"],
+["あります","有，在（表示無生物的存在）","この {近|ちか}くに {電話|でんわ}が ありますか。…はい、あそこに あります。","這附近有電話嗎？…有，在那裡。"],
+["いろいろ［な］","各式各樣的","{冷蔵庫|れいぞうこ}の {右|みぎ}に いろいろな {物|もの}が あります。","冰箱的右邊有各式各樣的東西。"],
+["{男|おとこ}の {人|ひと}","男子","あそこに {男|おとこ}の {人|ひと}が いますね。あの {人|ひと}は だれですか。…IMCの {松本|まつもと}さんです。","那裡有位男士吧。那個人是誰？…是IMC的松本先生。"],
+["{女|おんな}の {人|ひと}","女子","あそこに {女|おんな}の {人|ひと}が います。","那裡有位女士。"],
+["{男|おとこ}の {子|こ}","男孩","あそこに {小|ちい}さい {男|おとこ}の {子|こ}が います。","那裡有個小男孩。"],
+["{女|おんな}の {子|こ}","女孩","{公園|こうえん}に {女|おんな}の {子|こ}が います。","公園裡有個女孩。",1],
+["{犬|いぬ}","狗","{犬|いぬ}は どこに いますか。","狗在哪裡？"],
+["{猫|ねこ}","貓","{庭|にわ}に だれが いますか。…だれも いません。{猫|ねこ}が います。","院子裡有誰？…沒有人。有隻貓。"],
+["{木|き}","樹，木頭","{木|き}の {右|みぎ}に {男|おとこ}の {子|こ}が います。","樹的右邊有個男孩。"],
+["{物|もの}","物品，東西","この {箱|はこ}の {中|なか}に いろいろな {物|もの}が あります。","這個盒子裡有各式各樣的東西。",1],
+["フィルム","底片，膠卷","フィルムですか。あの {上|うえ}から 3{段目|だんめ}です。","底片嗎？在那邊從上面數來第3層。"],
+["{電池|でんち}","電池","{電池|でんち}ですか。あの いちばん {下|した}の {棚|たな}です。","電池嗎？在那邊最下面的架子。"],
+["{箱|はこ}","盒子","{箱|はこ}の {中|なか}に {何|なに}が ありますか。…{古|ふる}い {手紙|てがみ}や {写真|しゃしん}［など］が あります。","盒子裡有什麼？…有舊信和相片等。"],
+["スイッチ","開關","ドアの {右|みぎ}に スイッチが あります。","門的右邊有開關。"],
+["{冷蔵庫|れいぞうこ}","冰箱","{冷蔵庫|れいぞうこ}の {中|なか}に {何|なに}も ありません。","冰箱裡什麼都沒有。"],
+["テーブル","餐桌","テーブルの {上|うえ}に {何|なに}が ありますか。…かばんが あります。","餐桌上有什麼？…有包包。"],
+["ベッド","床","ベッドの {下|した}に {何|なに}が ありますか。","床底下有什麼？"],
+["{棚|たな}","架子","ノートですか。あの いちばん {上|うえ}の {棚|たな}です。","筆記本嗎？在那邊最上面的架子。"],
+["ドア","門","ドアの {前|まえ}に {猫|ねこ}が います。","門前有隻貓。",1],
+["{窓|まど}","窗戶","{窓|まど}の {左|ひだり}に {何|なに}が ありますか。","窗戶的左邊有什麼？"],
+["ポスト","郵筒，信箱","あそこに ポストが あります。","那裡有郵筒。"],
+["ビル","大廈，大樓","あそこに {白|しろ}い ビルが ありますね。あの ビルの {中|なか}です。","那裡有棟白色的大樓吧。就在那棟大樓裡面。"],
+["{公園|こうえん}","公園","うちの {隣|となり}に きれいな {公園|こうえん}が あります。","我家隔壁有個漂亮的公園。"],
+["{喫茶店|きっさてん}","咖啡館","スーパーの {前|まえ}に {喫茶店|きっさてん}が あります。","超市前面有家咖啡館。"],
+["{本屋|ほんや}","書店","{本屋|ほんや}は どこに ありますか。…スーパーの {隣|となり}に あります。","書店在哪裡？…在超市隔壁。"],
+["～{屋|や}","～店","スーパーの {中|なか}に {花屋|はなや}や おいしい パン{屋|や}が あります。","超市裡有花店和好吃的麵包店。"],
+["{乗|の}り{場|ば}","搭乘處（搭火車、計程車等的地方）","タクシー{乗|の}り{場|ば}の {近|ちか}くに ポストが あります。","計程車招呼站附近有郵筒。"],
+["{県|けん}","縣","{東京|とうきょう}ディズニーランドは {千葉県|ちばけん}に あります。","東京迪士尼樂園在千葉縣。"],
+["{上|うえ}","上，上面","{机|つくえ}の {上|うえ}に {写真|しゃしん}が あります。","桌子上有相片。"],
+["{下|した}","下，下面","チリソースは {下|した}から 2{段目|だんめ}です。","辣醬在從下面數來第2層。"],
+["{前|まえ}","前，前面","{郵便局|ゆうびんきょく}は どこに ありますか。…{駅|えき}の {近|ちか}くです。{銀行|ぎんこう}の {前|まえ}に あります。","郵局在哪裡？…在車站附近。在銀行前面。"],
+["うしろ","後，後面","{近|ちか}くに スーパーが ありますか。…ええ、あそこに {高|たか}い ビルが ありますね。あの うしろです。","附近有超市嗎？…有，那裡有棟高樓吧。就在那後面。"],
+["{右|みぎ}","右（邊）","{右|みぎ}の {奥|おく}に スパイス・コーナーが あります。","右邊裡面有香辣調味料專櫃。"],
+["{左|ひだり}","左（邊）","ドアの {左|ひだり}に いすが あります。","門的左邊有椅子。",1],
+["{中|なか}","裡面，中間","{消|け}しゴムは かばんの {中|なか}に あります。","橡皮擦在包包裡。"],
+["{外|そと}","外面","{猫|ねこ}は うちの {外|そと}に います。","貓在家外面。",1],
+["{隣|となり}","隔壁，旁邊","{郵便局|ゆうびんきょく}は {銀行|ぎんこう}の {隣|となり}に あります。","郵局在銀行隔壁。"],
+["{近|ちか}く","附近","{駅|えき}の {近|ちか}くで {友達|ともだち}に {会|あ}いました。","在車站附近見到了朋友。"],
+["{間|あいだ}","之間，中間","{郵便局|ゆうびんきょく}と {銀行|ぎんこう}の {間|あいだ}に スーパーが あります。","郵局和銀行之間有家超市。"],
+["～や ～［など］","～啦～啦〔等〕","{事務所|じむしょ}に ファクスや パソコンなどが あります。","辦公室裡有傳真機和電腦等。"],
+["いちばん～","最～（いちばん うえ：最上面，最高）","ノートですか。あの いちばん {上|うえ}の {棚|たな}です。","筆記本嗎？在那邊最上面的架子。"],
+["～{段目|だんめ}","第～層（架子的第～層）","チリソースは {下|した}から 2{段目|だんめ}です。","辣醬在從下面數來第2層。"],
+["［どうも］すみません。","謝謝。","そうですか。どうも すみません。…いいえ。","這樣啊。謝謝您。…不客氣。"],
+["チリソース","辣醬","あのう、チリソースは ありませんか。","請問，沒有辣醬嗎？"],
+["{奥|おく}","裡面","{右|みぎ}の {奥|おく}に スパイス・コーナーが あります。","右邊裡面有香辣調味料專櫃。"],
+["スパイス・コーナー","香辣調味料專櫃","スパイス・コーナーは どこですか。…あそこです。","香辣調味料專櫃在哪裡？…在那裡。",1],
+["{東京|とうきょう}ディズニーランド","東京迪士尼樂園","{東京|とうきょう}ディズニーランドは どこに ありますか。…{千葉県|ちばけん}です。","東京迪士尼樂園在哪裡？…千葉縣。"],
+["ユニューヤ・ストア","尤紐雅商店（虛構的商店名）","すみません。ユニューヤ・ストアは どこですか。","對不起，請問尤紐雅商店在哪裡？"],
+];
+const G=[
+{p:"{名詞|めいし}が あります／います",t:"表示存在",
+ d:"敘述事物或人的存在，存在的主體用助詞「が」表示。「あります」用於事物、植物等本身不會移動的東西；「います」用於人或動物等能夠自行移動的主體。",n:"",
+ e:[["コンピューターが あります。","有電腦。"],["{桜|さくら}が あります。","有櫻花樹。"],["{男|おとこ}の {人|ひと}が います。","有個男人。"],["{犬|いぬ}が います。","有隻狗。"]]},
+{p:"{名詞|めいし}₁（{場所|ばしょ}）に {名詞|めいし}₂が あります／います",t:"某處有某物／某人",
+ d:"名詞2的存在場所用助詞「に」表示。用這個句型可以詢問某個地方有什麼或有誰：問事物用「なに」，問人用「だれ」。",n:"",
+ e:[["わたしの {部屋|へや}に {机|つくえ}が あります。","我的房間裡有桌子。"],["{事務所|じむしょ}に ミラーさんが います。","辦公室裡有米勒先生在。"],["{地下|ちか}に {何|なに}が ありますか。…レストランが あります。","地下室有什麼？…有餐廳。"],["{受付|うけつけ}に だれが いますか。…{木村|きむら}さんが います。","有誰在接待處？…木村小姐在。"]]},
+{p:"{名詞|めいし}₁は {名詞|めいし}₂（{場所|ばしょ}）に あります／います",t:"某物／某人在某處",
+ d:"說話人把名詞1當作主題提出，再敘述它的所在。主題必須是說話人和聽話人雙方都明白的事物或人，所以用提示主題的「は」，而不是提示主語的「が」。詢問名詞1在哪裡時也用這個句型。",n:"述語很明確時，可以用「です」代替動詞：「～は ～に あります／います」可換成「～は ～です」（第3課）。",
+ e:[["{東京|とうきょう}ディズニーランドは {千葉県|ちばけん}に あります。","東京迪士尼樂園在千葉縣。"],["ミラーさんは {事務所|じむしょ}に います。","米勒先生在辦公室。"],["ミラーさんは どこに いますか。…{事務所|じむしょ}に います。","米勒先生在哪裡？…在辦公室。"],["{東京|とうきょう}ディズニーランドは どこに ありますか。…{千葉県|ちばけん}です。","東京迪士尼樂園在哪裡？…千葉縣。"]]},
+{p:"{名詞|めいし}₁の {名詞|めいし}₂（{位置|いち}）",t:"表示位置的名詞",
+ d:"うえ、した、まえ、うしろ、みぎ、ひだり、なか、そと、となり、ちかく、あいだ都是表示位置的名詞，接在「名詞1の」後面，表示以名詞1為基準的位置。",n:"這些都是表示場所的名詞，所以也可以放在助詞「で」的前面。",
+ e:[["{机|つくえ}の {上|うえ}に {写真|しゃしん}が あります。","桌子上有相片。"],["{郵便局|ゆうびんきょく}は {銀行|ぎんこう}の {隣|となり}に あります。","郵局在銀行隔壁。"],["{駅|えき}の {近|ちか}くで {友達|ともだち}に {会|あ}いました。","在車站附近見到了朋友。"]]},
+{p:"{名詞|めいし}₁や {名詞|めいし}₂［など］",t:"列舉代表性的事物",
+ d:"助詞「や」在列舉名詞時使用。「と」是全部列出，「や」則只舉出代表性的幾個（兩個以上）。也可以在最後一個名詞後接「など」，清楚表示除了列舉的以外還有其他。",n:"",
+ e:[["{箱|はこ}の {中|なか}に {手紙|てがみ}や {写真|しゃしん}が あります。","箱子裡有信和相片。"],["{箱|はこ}の {中|なか}に {手紙|てがみ}や {写真|しゃしん}などが あります。","箱子裡有信和相片等。"]]},
+{p:"{単語|たんご}＋ですか",t:"確認對方說的詞",
+ d:"助詞「か」有確認的作用。說話人把要確認的詞提出來，用「～ですか」的形式確認後再回答。",n:"",
+ e:[["すみません。ユニューヤ・ストアは どこですか。…ユニューヤ・ストアですか。あの ビルの {中|なか}です。","對不起，請問尤紐雅商店在哪裡？…尤紐雅商店嗎？在那棟大樓裡面。"]]},
+{p:"チリソースは ありませんか",t:"委婉的詢問",
+ d:"不用「ありますか」而用否定形「ありませんか」來問，是顧慮到對方可能沒有的一種委婉問法，表現出說話人的禮貌。",n:"",
+ e:[["あのう、チリソースは ありませんか。…はい。{右|みぎ}の {奥|おく}に スパイス・コーナーが あります。","請問，有辣醬嗎？…有。右邊裡面有香辣調味料專櫃。"]]},
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b?`<ruby>${a}<rt>${b}</rt></ruby>`:a);
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]*)\}/g,(m,a,b)=>b||a);
+const hasK=s=>/\{/.test(s);
+const cards={v:V.map((x,i)=>({id:'v'+i,k:'v',w:x[0],m:x[1],e:x[2],c:x[3],o:x[4]})),g:G.map((x,i)=>({id:'g'+i,k:'g',...x}))};
+const S={mode:'v',pool:[],queue:[],i:0,round:1,known:0,miss:[],hist:[],flipped:false,total:0};
+const $=id=>document.getElementById(id), view=$('view');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=true;
+function start(mode){
+ S.mode=mode;const list=mode==='a'?[...cards.v,...cards.g]:cards[mode];
+ S.total=list.length;S.round=1;S.done=0;newRound(order?list.slice():shuf(list));
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+}
+function newRound(list){S.queue=list;S.i=0;S.known=0;S.miss=[];S.hist=[];render()}
+function say(t,ev){ev&&ev.stopPropagation();try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function front(c){
+ if(c.k==='v')return `<div class="tag"><span>單字</span><button class="say" data-t="${esc(kana(c.w))}" aria-label="朗讀">🔊</button></div>
+ <div class="word jp">${rb(c.w)}</div><div class="kana jp">${hasK(c.w)?esc(kana(c.w)):'&nbsp;'}</div>
+ <div class="ex jp"><div class="lbl">例句${c.o?'<span class="own">自編・非課本</span>':''}</div><p>${rb(c.e)}</p></div><div class="hint">點一下卡片翻面看中文</div>`;
+ return `<div class="tag"><span>文法</span><button class="say" data-t="${esc(c.e.map(x=>kana(x[0])).join('。'))}" aria-label="朗讀">🔊</button></div>
+ <div class="pat jp">${rb(c.p)}</div>
+ <div class="ex jp"><div class="lbl">例句</div>${c.e.map(x=>`<p>${rb(x[0])}</p>`).join('')}</div><div class="hint">點一下卡片翻面看說明</div>`;
+}
+function back(c){
+ if(c.k==='v')return `<div class="tag"><span>中文</span></div><div class="mean">${esc(c.m)}</div><div class="sub jp">${rb(c.w)}</div>
+ <div class="ex"><div class="lbl">例句翻譯${c.o?'<span class="own">自編・非課本</span>':''}</div><p class="jp" style="font-size:16px;line-height:2">${rb(c.e)}</p><p>${esc(c.c)}</p></div>`;
+ return `<div class="tag"><span>文法說明・${esc(c.t)}</span></div><div class="bx"><p style="margin-top:10px">${esc(c.d)}</p>${c.n?`<div class="note">註：${esc(c.n)}</div>`:''}</div>
+ <div class="ex bx"><div class="lbl">例句翻譯</div>${c.e.map(x=>`<p class="jp" style="margin:0;font-size:15px;line-height:2">${rb(x[0])}</p><p style="margin:0 0 8px">${esc(x[1])}</p>`).join('')}</div>`;
+}
+function top(){const r=S.total-S.done;$('rd').textContent=`第 ${S.round} 輪`;
+ $('ct').innerHTML=`本輪 <b>${Math.min(S.i+1,S.queue.length)}</b> / ${S.queue.length}　・　已會 <b>${S.done}</b> / ${S.total}`;
+ $('pg').style.width=(S.done/S.total*100)+'%'}
+function render(){
+ top();
+ if(S.i>=S.queue.length)return summary();
+ const c=S.queue[S.i];S.flipped=false;
+ view.innerHTML=`<div class="stage" id="stg"><div class="card" id="cd"><div class="stamp k">會了</div><div class="stamp n">不會</div><div class="flip"><div class="face f">${front(c)}</div><div class="face b">${back(c)}</div></div></div></div>
+ <div class="ctl"><button id="bk">← 會了</button><button id="bf">翻面</button><button id="bn">不會 →</button></div>
+ <div class="tools"><button id="bu" ${S.hist.length?'':'disabled'}>↶ 復原</button><button id="bs">🔀 洗牌重來</button><button id="bo">${order?'目前：課本順序':'目前：隨機順序'}</button></div>
+ <div class="hint">左滑＝會了（移出）・右滑＝不會（下一輪再複習）・鍵盤 ← → 空白鍵也可以</div>`;
+ bind();
+}
+function flip(){S.flipped=!S.flipped;$('cd').classList.toggle('back',S.flipped)}
+function act(knew){
+ const c=S.queue[S.i],cd=$('cd');if(!cd||cd.dataset.go)return;cd.dataset.go=1;
+ S.hist.push({i:S.i,knew});knew?(S.known++,S.done++):S.miss.push(c);
+ const dx=knew?-1:1;
+ cd.style.transition='transform .3s ease-in,opacity .3s';cd.style.transform=`translateX(${dx*130}%) rotate(${dx*18}deg)`;cd.style.opacity=0;
+ cd.querySelector(knew?'.stamp.k':'.stamp.n').style.opacity=1;
+ setTimeout(()=>{S.i++;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
+}
+function undo(){const h=S.hist.pop();if(!h)return;S.i=h.i;if(h.knew){S.known--;S.done--}else S.miss.pop();render()}
+function summary(){
+ const n=S.queue.length,left=S.miss.length;
+ if(!left){view.innerHTML=`<div class="done"><h2 class="jp">おめでとう！</h2><p>全部 ${S.total} 張都會了，共花了 ${S.round} 輪。</p>
+ <div class="stats"><div><b>${S.total}</b>總卡數</div><div class="g"><b>${S.total}</b>已會</div><div><b>${S.round}</b>輪數</div></div>
+ <button class="big" id="again">從頭再練一次</button></div>`;$('again').onclick=()=>start(S.mode);return}
+ view.innerHTML=`<div class="done"><h2>第 ${S.round} 輪結束</h2><p>本輪會了 ${S.known} 張，還有 ${left} 張要再複習。</p>
+ <div class="stats"><div><b>${n}</b>本輪張數</div><div class="g"><b>${S.known}</b>會了</div><div class="r"><b>${left}</b>不會</div></div>
+ <div class="miss jp">${S.miss.map(c=>c.k==='v'?`${rb(c.w)}　<span style="color:var(--mute)">${esc(c.m)}</span>`:rb(c.p)).join('<br>')}</div>
+ <button class="big" id="nx">開始第 ${S.round+1} 輪（${left} 張）</button></div>`;
+ $('nx').onclick=()=>{S.round++;newRound(shuf(S.miss))};$('nx').focus();
+}
+function bind(){
+ const cd=$('cd');let x0=0,y0=0,dx=0,down=false,moved=false,id=null;
+ cd.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;down=true;moved=false;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;cd.classList.add('drag');cd.style.transition='none'});
+ cd.addEventListener('pointermove',e=>{if(!down||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;try{cd.setPointerCapture(id)}catch(_){}}
+  if(!moved)return;cd.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;
+  const w=cd.offsetWidth*.3;cd.querySelector('.stamp.k').style.opacity=Math.max(0,-dx/w);cd.querySelector('.stamp.n').style.opacity=Math.max(0,dx/w)});
+ const up=e=>{if(!down)return;down=false;cd.classList.remove('drag');
+  if(moved&&Math.abs(dx)>cd.offsetWidth*.25)return act(dx<0);
+  cd.style.transition='transform .2s';cd.style.transform='';cd.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+  if(!moved&&e.type==='pointerup')flip()};
+ cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
+ cd.querySelectorAll('.say').forEach(b=>b.addEventListener('click',e=>say(b.dataset.t,e)));
+ $('bk').onclick=()=>act(true);$('bn').onclick=()=>act(false);$('bf').onclick=flip;$('bu').onclick=undo;
+ $('bs').onclick=()=>{order=false;start(S.mode)};
+ $('bo').onclick=()=>{order=!order;start(S.mode)};
+}
+document.addEventListener('keydown',e=>{if(!$('cd'))return;if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='ArrowLeft')act(true);else if(e.key==='ArrowRight')act(false);else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+start('v');
+}
+</script>
+</body>
+</html>
